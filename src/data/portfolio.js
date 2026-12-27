@@ -19,7 +19,7 @@ export const profile = {
   photo: "/photos/profile.jpg", // large picture in the About section
   email: "sankungb8@gmail.com",
   studentEmail: "sankumba.balajo@student.aiu.edu.my",
-  github: "https://github.com/pfinalyear348-ux",
+  github: "https://github.com/sankungb8-bot",
   linkedin: "https://www.linkedin.com/in/sankumba-balajo-13b16a185/",
 };
 
@@ -49,6 +49,33 @@ export const projects = [
     ],
     stack: ["React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "Docker", "GitHub Actions"],
     links: {},
+  },
+  {
+    slug: "kalipeh-wallet",
+    title: "Kalipeh Digital Wallet",
+    category: "Mobile and fintech",
+    year: "Contributor, December 2026",
+    img: "/wallet-card.svg",
+    imgPosition: "left top",
+    heroImg: "/wallet.svg",
+    tagline:
+      "A mobile wallet for sending money, requesting payments and using cash agents, with a back-office website for staff. I joined an existing codebase and contributed to both apps.",
+    features: [
+      "Built code-based cash deposits and withdrawals, confirmed by an agent in the app.",
+      "Added a PIN check before money moves, and retry keys so a lost connection cannot cause a double payment.",
+      "Moved login tokens into the phone's secure storage and limited staff actions in the admin site by role.",
+      "Added QR code scanning, money requests and a transaction details screen.",
+    ],
+    results: [
+      "Fixed failures in sending money, sign-in sessions and admin actions.",
+      "Added unit tests, Docker setups and setup guides so others can run both apps.",
+    ],
+    stack: ["React Native", "Expo", "React", "Tailwind CSS", "Docker", "GitHub Actions"],
+    links: {
+      repo: "https://github.com/sankungb8-bot/wallet-mobilenext/tree/sank-develop",
+      secondRepo: "https://github.com/sankungb8-bot/wallet-adminapp/tree/sank-develop",
+    },
+    repoLabels: ["Mobile app code", "Admin site code"],
   },
   {
     slug: "campus-microstore",
@@ -142,7 +169,7 @@ export const projects = [
     ],
     results: ["A working live form that emails each person who signs up."],
     stack: ["Firebase Hosting", "Render", "Supabase", "Node.js", "Docker"],
-    links: {},
+    links: { repo: "https://github.com/sankungb8-bot/form_testing_repo" },
   },
 ].map((project, i) => ({ ...project, id: i + 1 }));
 
@@ -314,7 +341,7 @@ export const moments = [
 ];
 
 export const capabilities = [
-  { title: "Full-stack web", desc: "React interfaces backed by Python and Node.js APIs.", icon: "web" },
+  { title: "Web and mobile", desc: "React and React Native apps backed by Python and Node.js APIs.", icon: "web" },
   { title: "Database design", desc: "Relational data modelling with PostgreSQL, MySQL and SQLite.", icon: "database" },
   { title: "Cloud and CI", desc: "Docker, automated checks and deployment to cloud hosts.", icon: "cloud" },
   { title: "Cybersecurity", desc: "Vulnerability scanning, malware checks and applied cryptography.", icon: "shield" },

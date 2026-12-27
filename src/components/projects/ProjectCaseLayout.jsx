@@ -76,12 +76,12 @@ export default function ProjectCaseLayout({
                 <Globe size={16} /> Open it live
               </a>
             )}
-            {project.links?.repo && (
-              <a href={project.links.repo} target="_blank" rel="noreferrer"
+            {[project.links?.repo, project.links?.secondRepo].map((link, i) => link && (
+              <a key={link} href={link} target="_blank" rel="noreferrer"
                 className="bg-black/5 text-black px-8 py-3.5 font-bold uppercase text-xs tracking-wider border border-transparent hover:border-black/20 transition-all duration-300 rounded-[2px] flex items-center gap-2">
-                <Github size={16} /> Repository
+                <Github size={16} /> {project.repoLabels?.[i] ?? "Source code"}
               </a>
-            )}
+            ))}
           </Gsap.div>
         </section>
 
