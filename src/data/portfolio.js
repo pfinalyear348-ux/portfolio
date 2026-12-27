@@ -274,6 +274,24 @@ export const certifications = [
     link: "",
   },
   {
+    title: "Developing AI Applications",
+    issuer: "DataCamp track, 21 hours",
+    text: "Eight courses and two projects covering the OpenAI API, prompt engineering, embeddings, Hugging Face, LangChain, AI ethics and data privacy.",
+    link: "https://www.datacamp.com/completed/statement-of-accomplishment/track/692dd2b57615478b92b08fb27f72836ce641fa2e",
+  },
+  {
+    title: "AWS Cloud Practitioner (CLF-C02) Track",
+    issuer: "DataCamp exam preparation, 10 hours",
+    text: "Cloud computing fundamentals, AWS technology and services, and AWS security and cost management.",
+    link: "https://www.datacamp.com/completed/statement-of-accomplishment/track/7a606a17c45193cc130d8c41f48bdaa81e228beb",
+  },
+  {
+    title: "Intermediate Docker and Advanced Git",
+    issuer: "DataCamp courses",
+    text: "Two courses that build on the container and version control tools I use in my projects.",
+    link: "",
+  },
+  {
     title: "First Step into SOC",
     issuer: "TryHackMe badge, July 2026",
     text: "Introductory practical exercises in the work of a security operations centre.",
