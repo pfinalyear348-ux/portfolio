@@ -20,7 +20,7 @@ export const profile = {
   email: "sankungb8@gmail.com",
   studentEmail: "sankumba.balajo@student.aiu.edu.my",
   github: "https://github.com/pfinalyear348-ux",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/sankumba-balajo-13b16a185/",
 };
 
 export const focusAreas = ["Software engineering", "Cybersecurity", "Data science and AI"];
@@ -159,7 +159,7 @@ export const moreProjects = [
     text: "A service marketplace concept that connects customers with local service providers.",
   },
   {
-    title: "Samtech",
+    title: "SAMTECH",
     category: "E-commerce",
     text: "A platform that gives mobile phone sellers their own online shop.",
   },
@@ -201,6 +201,12 @@ export const highlights = [
     text: "Assisted two lecturers in Cryptography and Cyber Ethics over a two-month semester. Between 75% and 80% of the students earned A grades.",
   },
   {
+    title: "Moderator, Cybersecurity Talk",
+    place: "CipherNest, student-led cybersecurity club",
+    date: "Albukhary International University",
+    text: "Moderated an on-stage discussion with a professor, introducing new students to cybersecurity and encouraging them to take the initiative in the field.",
+  },
+  {
     title: "Autopilot Asia Hackathon",
     place: "Supervity",
     date: "2026",
@@ -211,12 +217,6 @@ export const highlights = [
     place: "Albukhary International University",
     date: "Fifth of 15",
     text: "Placed fifth in the university's coding competition.",
-  },
-  {
-    title: "Youth Consulting Training Development Programme",
-    place: "Impetus Strategy",
-    date: "June 2026",
-    text: "Completed a two-day workplace readiness workshop held with the university.",
   },
 ];
 
@@ -252,6 +252,12 @@ export const certifications = [
     text: "Introductory practical exercises in the work of a security operations centre.",
     link: "",
   },
+  {
+    title: "Youth Consulting Training Development Programme",
+    issuer: "Impetus Strategy, June 2026",
+    text: "A two-day workplace readiness workshop held with the university.",
+    link: "",
+  },
 ];
 
 // The sliding photo cards in the Moments section. The files are in public/photos.
@@ -272,8 +278,8 @@ export const moments = [
   {
     src: "/photos/stage.jpg",
     position: "70% center",
-    title: "On stage",
-    text: "A conversation on stage with the School of Computing and Informatics.",
+    title: "Cybersecurity Talk",
+    text: "Moderating CipherNest's Cybersecurity Talk, which encouraged new students to take the initiative in cybersecurity.",
   },
   {
     src: "/photos/ceremony.jpg",

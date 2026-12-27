@@ -124,7 +124,7 @@ const Navbar = memo(function Navbar() {
         >
 
           {profile.avatar && (
-            <img src={profile.avatar} alt="" className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover ring-2 ring-lime-400" />
+            <img src={profile.avatar} alt="" className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover ring-2 ring-lime-400" />
           )}
           <span className={`text-sm font-black tracking-[0.16em] md:tracking-[0.2em] uppercase transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
             {profile.firstName}
