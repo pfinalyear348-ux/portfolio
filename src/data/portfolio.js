@@ -9,7 +9,7 @@ export const profile = {
     "Computer science student building software, securing systems and turning data into decisions.",
   about: [
     "I'm a computer science student at Albukhary International University in Malaysia, originally from The Gambia. I design and build software for practical problems, from a campus marketplace where students order ahead to my final year project, a platform that assesses how ready manufacturers are for Industry 4.0.",
-    "My security training includes the Google Cybersecurity and Google IT Support Professional Certificates and New York University's Introduction to Cyber Security. I apply it in network design, in cryptography and in research on detecting social engineering attacks.",
+    "My security training includes the Google Cybersecurity and Google IT Support Professional Certificates and New York University's Introduction to Cyber Security Specialization. I apply it in network design, in cryptography and in research on detecting social engineering attacks.",
     "I also lead. In 2025/26 I was President of the Gambian Students' Association and the executive member for community outreach on the School of Computing and Informatics committee. I'm looking for an internship from March 2027, in Malaysia or remote.",
   ],
   location: "Alor Setar, Malaysia",
@@ -224,20 +224,20 @@ export const highlights = [
 export const certifications = [
   {
     title: "Google Cybersecurity Professional Certificate",
-    issuer: "Google",
-    text: "Security operations, network security, Linux, SQL, Python, threat detection and incident response.",
+    issuer: "Google, through Coursera, October 2025",
+    text: "Nine courses with practical assessments in Python, Linux, SQL, security information and event management (SIEM) and intrusion detection, including how to identify and mitigate common risks, threats and vulnerabilities.",
+    link: "",
+  },
+  {
+    title: "Introduction to Cyber Security Specialization",
+    issuer: "New York University, through Coursera, July 2025",
+    text: "Four courses covering cyber attacks, countermeasures, real-time threat detection and mitigation, and enterprise and infrastructure security.",
     link: "",
   },
   {
     title: "Google IT Support Professional Certificate",
-    issuer: "Google",
-    text: "Troubleshooting, networking, operating systems, system administration and IT security.",
-    link: "",
-  },
-  {
-    title: "Introduction to Cyber Security",
-    issuer: "New York University, through Coursera",
-    text: "Cyber attacks and countermeasures, cryptography, network security and enterprise security.",
+    issuer: "Google, through Coursera, May 2025",
+    text: "Five courses with practical assessments in troubleshooting and customer service, networking, operating systems, system administration and security.",
     link: "",
   },
   {
