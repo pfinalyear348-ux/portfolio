@@ -289,6 +289,7 @@ export const certifications = [
 
 // The sliding photo cards in the Moments section. The files are in public/photos.
 // "position" chooses which part of a photo stays visible: left/right, then top/bottom.
+// "widePosition" replaces it on computers. Leave it out if "position" suits both.
 export const moments = [
   {
     src: "/photos/handover.jpg",
@@ -311,6 +312,7 @@ export const moments = [
   {
     src: "/photos/ceremony.jpg",
     position: "center 82%",
+    widePosition: "center 61%",
     title: "Certificates",
     text: "Certificates presented at the association's leadership handover.",
   },
@@ -323,6 +325,7 @@ export const moments = [
   {
     src: "/photos/smk-gulau.jpg",
     position: "center 95%",
+    widePosition: "center 82%",
     title: "SMK Gulau",
     text: "With the group at SMK Gulau.",
   },

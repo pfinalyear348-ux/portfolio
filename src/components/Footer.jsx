@@ -22,20 +22,20 @@ const Footer = memo(function Footer() {
   };
 
   return (
-    <footer id="contact-section" className="bg-[#0A0A0A] text-white pt-20 md:pt-24 pb-12 w-full relative overflow-hidden">
+    <footer id="contact-section" className="bg-[#0A0A0A] text-white pt-20 md:pt-24 lg:pt-32 pb-12 w-full relative overflow-hidden">
       {/* Subtle Matrix BG */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{ backgroundImage: 'linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px)', backgroundSize: '40px 40px' }}
       />
 
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12 relative z-10 flex flex-col justify-between min-h-[50vh]">
+      <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 md:px-12 relative z-10 flex flex-col justify-between min-h-[50vh]">
 
         {/* ── SECTION HEADER ── */}
         <Gsap.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex items-center gap-4 mb-16 md:mb-24"
+          className="flex lg:hidden items-center gap-4 mb-16 md:mb-24"
         >
           <div className="w-2 h-2 bg-lime-400 rounded-[2px] animate-pulse" />
           <span className="font-mono text-[12px] md:text-xs font-bold uppercase tracking-[0.18em] md:tracking-[0.26em] text-white/70">

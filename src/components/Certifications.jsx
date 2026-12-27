@@ -3,7 +3,7 @@ import { certifications } from '../data/portfolio';
 export default function Certifications() {
   return (
     <section id="certifications-section" className="pt-28 md:pt-32 pb-4 w-full bg-[#FAF9F6]">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-6 md:px-12">
         <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight leading-[0.95] mb-12 md:mb-16">
           Certifications
         </h2>

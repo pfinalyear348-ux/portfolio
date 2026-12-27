@@ -59,16 +59,16 @@ const TechStack = () => {
     const containerRef = useRef(null);
 
     return (
-        <section id="tech-stack-section" ref={containerRef} className="pt-20 md:pt-24 pb-24 md:pb-32 w-full relative bg-[#0A0A0A] overflow-hidden">
+        <section id="tech-stack-section" ref={containerRef} className="pt-20 md:pt-24 lg:pt-32 pb-24 md:pb-32 lg:pb-24 w-full relative bg-[#0A0A0A] overflow-hidden">
 
-            <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
+            <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
 
                 {/* ── SECTION HEADER ── */}
                 <Gsap.div
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="flex items-center gap-4 mb-20 md:mb-32"
+                    className="flex lg:hidden items-center gap-4 mb-20 md:mb-32"
                 >
                     <div className="w-2 h-2 bg-lime-400 rounded-full" />
                     <span className="font-mono text-[12px] md:text-xs font-bold uppercase tracking-[0.18em] md:tracking-[0.26em] text-white/70">
@@ -78,10 +78,10 @@ const TechStack = () => {
                 </Gsap.div>
 
                 {/* Main Content Area */}
-                <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-16 lg:gap-24 items-start">
+                <div className="grid lg:grid-cols-[1fr_2.2fr] gap-16 items-start">
 
                     {/* Left side: Sticky Title area */}
-                    <div className="lg:sticky lg:top-36 flex flex-col pt-4">
+                    <div className="flex flex-col pt-4 lg:pt-0">
                         <Gsap.h2
                             initial={{ opacity: 0, x: -30 }}
                             whileInView={{ opacity: 1, x: 0 }}
@@ -115,15 +115,15 @@ const TechStack = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, margin: "-50px" }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                                className="group border-b border-white/10 py-8 md:py-12 flex flex-col md:flex-row gap-6 md:gap-12 transition-colors hover:bg-white/[0.02] -mx-4 px-4 sm:px-4 cursor-default"
+                                className="group border-b border-white/10 py-8 md:py-12 lg:py-7 flex flex-col md:flex-row gap-6 md:gap-12 transition-colors hover:bg-white/[0.02] -mx-4 px-4 sm:px-4 cursor-default"
                             >
-                                <div className="md:w-1/3 shrink-0 flex flex-col gap-2">
+                                <div className="md:w-1/3 lg:w-44 shrink-0 flex flex-col gap-2">
                                     <h4 className="text-xl md:text-2xl font-bold uppercase text-white tracking-tight group-hover:text-lime-400 transition-colors">
                                         {category.title}
                                     </h4>
                                 </div>
 
-                                <div className="md:w-2/3 flex flex-wrap gap-3 items-center">
+                                <div className="md:w-2/3 lg:w-auto lg:flex-1 flex flex-wrap gap-3 items-center">
                                     {category.skills.map((skill, idx) => {
                                         const IconComponent = skill.icon;
                                         return (

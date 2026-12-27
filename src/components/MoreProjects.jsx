@@ -2,7 +2,7 @@ import { moreProjects } from '../data/portfolio';
 
 export default function MoreProjects() {
   return (
-    <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-4 pb-20 md:pb-28 text-white">
+    <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-6 md:px-12 pt-4 pb-20 md:pb-28 text-white">
       <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-8 md:mb-10">More projects</h3>
       <ul className="border-b border-white/15">
         {moreProjects.map((project) => (

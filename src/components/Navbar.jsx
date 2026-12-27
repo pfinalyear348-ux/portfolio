@@ -223,7 +223,7 @@ const Navbar = memo(function Navbar() {
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 onClick={() => scrollTo(item.sectionId)}
-                className={`relative px-4 2xl:px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] transition-colors ${isOnDarkSection ? 'text-white/60 hover:text-white' : 'text-black/60 hover:text-black'}`}
+                className={`relative px-4 2xl:px-5 py-2.5 rounded-full text-xs 2xl:text-sm font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] transition-colors ${isOnDarkSection ? 'text-white/60 hover:text-white' : 'text-black/60 hover:text-black'}`}
               >
                 <span className="relative z-10">{item.label}</span>
                 {hoveredIndex === index && (

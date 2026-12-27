@@ -8,7 +8,7 @@ import { profile, focusAreas } from '../data/portfolio';
    ───────────────────────────────────────── */
 const AboutSection = memo(function AboutSection() {
   return (
-    <section id="about-section" className="py-20 md:py-28 w-full relative bg-[#FAF9F6] overflow-hidden">
+    <section id="about-section" className="py-20 md:py-28 lg:pt-32 w-full relative bg-[#FAF9F6] overflow-hidden">
 
       {/* Ambient background glows */}
       <div className="absolute inset-0 pointer-events-none select-none">
@@ -16,7 +16,7 @@ const AboutSection = memo(function AboutSection() {
         <div className="absolute -left-24 bottom-0 w-[380px] h-[380px] bg-black/[0.03] rounded-full blur-[100px]" />
       </div>
 
-      <div className="max-w-[1380px] mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-[1380px] 2xl:max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
 
         {/* ── Section Label ── */}
         <Gsap.div
@@ -24,7 +24,7 @@ const AboutSection = memo(function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-3 mb-16 md:mb-20"
+          className="flex lg:hidden items-center gap-3 mb-16 md:mb-20"
         >
           <span className="w-[6px] h-[6px] rounded-full bg-lime-500 shrink-0" />
           <span className="font-mono text-[12px] md:text-[13px] font-bold uppercase tracking-[0.24em] text-black/65">
@@ -109,7 +109,7 @@ const AboutSection = memo(function AboutSection() {
             >
               {/* Main title */}
               <h2 className="font-display font-bold tracking-[-0.025em] leading-[1.08] text-black">
-                <span className="block text-[44px] sm:text-[56px] lg:text-[60px]">
+                <span className="block text-[44px] sm:text-[56px] lg:text-[60px] 2xl:text-[76px]">
                   Computer science student
                 </span>
 
@@ -125,13 +125,13 @@ const AboutSection = memo(function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.14, duration: 0.75, ease: 'easeOut' }}
-              className="space-y-4 text-[15px] md:text-[15.5px] text-black/60 leading-[1.88] max-w-[580px]"
+              className="space-y-4 text-[15px] md:text-[15.5px] lg:text-lg 2xl:text-xl text-black/60 lg:text-black/75 leading-[1.88] lg:leading-relaxed max-w-[580px] lg:max-w-[760px]"
             >
               {profile.about.map((text) => <p key={text}>{text}</p>)}
             </Gsap.div>
 
             {/* Divider */}
-            <div className="mt-10 md:mt-12 mb-10 md:mb-12 h-px bg-black/[0.07] max-w-[580px]" />
+            <div className="mt-10 md:mt-12 mb-10 md:mb-12 h-px bg-black/[0.07] max-w-[580px] lg:max-w-[760px]" />
 
             {/* Core Capabilities */}
             <Gsap.div

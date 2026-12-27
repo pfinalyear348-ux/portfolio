@@ -117,7 +117,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
     <header
       ref={containerRef}
       id="hero-section"
-      className="min-h-[100svh] w-full relative bg-[#FAF9F6] selection:bg-lime-300 selection:text-black overflow-hidden flex flex-col items-center justify-center pt-16 pb-16"
+      className="min-h-[100svh] w-full relative bg-[#FAF9F6] selection:bg-lime-300 selection:text-black overflow-hidden flex flex-col items-center justify-center pt-16 pb-16 lg:pt-24 lg:pb-10"
     >
       {/* ── BACKGROUND ENGINEERING Grid & Dynamic Glow ── */}
       <Gsap.div
@@ -193,7 +193,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
       {/* Parallax wrapper (scroll-driven y only) */}
       <Gsap.div
         style={enableParallax ? { y: contentY } : undefined}
-        className="relative z-10 w-full max-w-[1200px] px-5 sm:px-6 md:px-12 flex flex-col items-center text-center mt-8"
+        className="relative z-10 w-full max-w-[1200px] px-5 sm:px-6 md:px-12 flex flex-col items-center text-center mt-8 lg:mt-0 2xl:max-w-[1400px]"
       >
         {/* Iris reveal + entrance wrapper */}
         <Gsap.div
@@ -232,7 +232,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
             initial={false}
             animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
             transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-[clamp(3rem,13vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88]"
+            className="block text-[clamp(3rem,13vw,9rem)] lg:text-[min(11.5vw,20vh,13rem)] font-black uppercase tracking-tight text-black leading-[0.88]"
           >
             {profile.firstName}
           </Gsap.span>
@@ -241,7 +241,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
             initial={false}
             animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
             transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-[clamp(3rem,13vw,9rem)] font-black uppercase tracking-tight text-transparent leading-[0.88] mt-2 sm:mt-0 font-outline-fallback"
+            className="block text-[clamp(3rem,13vw,9rem)] lg:text-[min(11.5vw,20vh,13rem)] font-black uppercase tracking-tight text-transparent leading-[0.88] mt-2 sm:mt-0 font-outline-fallback"
           >
             {profile.lastName}
           </Gsap.span>
@@ -263,7 +263,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           <h2 className="text-[clamp(1.35rem,4.2vw,2.25rem)] font-bold text-black/80 tracking-tight flex items-center justify-center flex-wrap gap-2 px-2">
             {profile.headline[0]} <span className="bg-lime-400/30 px-2 rounded-md ring-1 ring-lime-500/20">{profile.headline[1]}</span> {profile.headline[2]}<span className="text-lime-500 font-extrabold -ml-1">.</span>
           </h2>
-          <p className="font-sans text-base text-black/60 max-w-xl leading-7 mt-2 px-4">
+          <p className="font-sans text-base 2xl:text-xl text-black/60 lg:text-black/70 max-w-xl 2xl:max-w-2xl leading-7 2xl:leading-8 mt-2 px-4">
             {profile.intro}
           </p>
         </Gsap.div>

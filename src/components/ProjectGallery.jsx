@@ -355,20 +355,6 @@ export default function ProjectGallery({ onOpenProject }) {
   return (
     <section ref={sectionRef} className="relative bg-neutral-900 overflow-hidden h-[100dvh]">
 
-      {/* Section Header */}
-      <Gsap.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="absolute top-16 left-24 right-24 flex items-center gap-4 z-20 pointer-events-none"
-      >
-        <div className="w-2 h-2 bg-lime-400 rounded-full shadow-[0_0_8px_rgba(163,230,53,0.8)]" />
-        <span className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-white/70">
-          02. Projects
-        </span>
-        <div className="flex-1 h-[1px] bg-white/5" />
-      </Gsap.div>
-
       {/* Horizontal scroll track */}
       <div className="flex w-full h-[100dvh] items-center overflow-hidden">
         <Gsap.div
@@ -403,42 +389,31 @@ export default function ProjectGallery({ onOpenProject }) {
               onKeyDown={(e) => {
                 if (e.key === "Enter") onOpenProject?.(project);
               }}
-              className="project-card group relative h-[70vh] w-[45vw] shrink-0 overflow-hidden rounded-[4px] border border-white/10 bg-neutral-900 transition-all duration-500 hover:border-lime-400/50 hover:shadow-[0_0_40px_rgba(163,230,53,0.1)] active:scale-[0.98] cursor-pointer"
+              className="project-card group relative flex flex-col mt-14 h-[72vh] w-[46vw] shrink-0 overflow-hidden rounded-[4px] border border-white/10 bg-neutral-900 transition-all duration-500 hover:border-lime-400/50 hover:shadow-[0_0_40px_rgba(163,230,53,0.1)] active:scale-[0.98] cursor-pointer"
               data-project-index={index}
               style={{ WebkitTapHighlightColor: 'transparent' }}
             >
-              <div className="absolute inset-0 overflow-hidden bg-neutral-950">
-                  <img
-                    draggable="false"
-                    src={project.img}
-                    alt={project.title}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-100 object-top will-change-transform"
-                    style={{ objectPosition: project.imgPosition }}
-                  />
+              {/* Picture. Drawings are shown whole; screenshots fill the space from the top. */}
+              <div className="flex-1 min-h-0 overflow-hidden bg-[#111]">
+                <img
+                  draggable="false"
+                  src={project.img.endsWith('.svg') ? project.heroImg || project.img : project.img}
+                  alt={project.title}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className={`h-full w-full transition-transform duration-1000 group-hover:scale-105 ${project.img.endsWith('.svg') ? 'object-contain' : 'object-cover'}`}
+                  style={{ objectPosition: project.img.endsWith('.svg') ? 'center' : project.imgPosition || 'top' }}
+                />
               </div>
 
-              {/* Premium dark gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 transition-opacity duration-500" />
-
-              {/* Info panel */}
-              <div className="absolute bottom-0 left-0 w-full p-10 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out z-10">
-                <div className="flex justify-between items-end gap-4">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shadow-[0_0_8px_rgba(163,230,53,0.8)]" />
-                      <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-white/80">
-                        {project.category}
-                      </span>
-                    </div>
-                    <h3 className="text-4xl lg:text-5xl font-black uppercase text-white tracking-tight leading-[1.1]">{project.title}</h3>
-                  </div>
-
-                  {/* Floating Action Button */}
-                  <div className="w-14 h-14 bg-white/10 border border-white/20 text-white flex items-center justify-center rounded-full shrink-0 group-hover:bg-lime-400 group-hover:text-black group-hover:border-lime-400 transition-all duration-300 shadow-lg">
-                    <ArrowUpRight size={24} strokeWidth={2} className="group-hover:rotate-45 transition-transform duration-300" />
-                  </div>
+              {/* Category and title */}
+              <div className="shrink-0 border-t border-white/10 px-8 py-6 flex justify-between items-center gap-6">
+                <div className="min-w-0">
+                  <p className="text-sm text-lime-400 mb-1.5">{project.category}</p>
+                  <h3 className="text-2xl xl:text-3xl 2xl:text-4xl font-black uppercase text-white tracking-tight leading-[1.1]">{project.title}</h3>
+                </div>
+                <div className="w-14 h-14 bg-white/10 border border-white/20 text-white flex items-center justify-center rounded-full shrink-0 group-hover:bg-lime-400 group-hover:text-black group-hover:border-lime-400 transition-all duration-300">
+                  <ArrowUpRight size={24} strokeWidth={2} className="group-hover:rotate-45 transition-transform duration-300" />
                 </div>
               </div>
 

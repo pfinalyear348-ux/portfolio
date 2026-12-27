@@ -18,8 +18,8 @@ export default function Moments() {
 
   return (
     <section id="moments-section" className="pt-28 pb-24 md:pb-32 w-full bg-[#FAF9F6]" aria-label="Photo cards">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        <div className="flex items-end justify-between gap-6 mb-8 md:mb-12">
+      <div className="max-w-[1400px] 2xl:max-w-[1600px] mx-auto px-6 md:px-12">
+        <div className="flex items-end justify-between gap-6 mb-8 md:mb-12 lg:mb-8">
           <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight leading-[0.95]">Moments</h2>
           <div className="flex items-center gap-3">
             <span aria-live="polite" className="hidden sm:block mr-2 tabular-nums text-black/65">{current + 1} of {moments.length}</span>
@@ -40,12 +40,12 @@ export default function Moments() {
               key={photo.src}
               aria-hidden={i !== current}
               style={{ zIndex: i }} // later cards lie on top of earlier ones
-              className={`[grid-area:1/1] rounded-2xl overflow-hidden bg-neutral-900 text-white grid lg:grid-cols-[1.7fr_1fr] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i > current ? 'translate-x-[102%]' : i < current ? 'scale-95' : ''}`}
+              className={`[grid-area:1/1] rounded-2xl overflow-hidden bg-neutral-900 text-white grid lg:grid-cols-[1.2fr_1fr] lg:h-[clamp(420px,calc(100vh-230px),660px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i > current ? 'translate-x-[102%]' : i < current ? 'scale-95' : ''}`}
             >
-              <img src={photo.src} alt={photo.title} loading="lazy" className="w-full h-full aspect-[4/3] object-cover" style={{ objectPosition: photo.position }} />
-              <figcaption className="p-7 md:p-10 lg:p-12 flex flex-col lg:justify-end min-h-[190px]">
-                <h3 className="text-2xl md:text-4xl font-bold leading-tight mb-3 md:mb-4 text-lime-400">{photo.title}</h3>
-                <p className="text-base md:text-lg leading-relaxed text-white/85">{photo.text}</p>
+              <img src={photo.src} alt={photo.title} loading="lazy" className="w-full h-full aspect-[4/3] lg:aspect-auto lg:min-h-0 object-cover [object-position:var(--phone)] lg:[object-position:var(--computer)]" style={{ "--phone": photo.position, "--computer": photo.widePosition || photo.position }} />
+              <figcaption className="p-7 md:p-10 lg:p-12 flex flex-col lg:justify-center min-h-[190px]">
+                <h3 className="text-2xl md:text-4xl 2xl:text-5xl font-bold leading-tight mb-3 md:mb-4 text-lime-400">{photo.title}</h3>
+                <p className="text-base md:text-lg 2xl:text-xl leading-relaxed text-white/85 lg:max-w-lg">{photo.text}</p>
               </figcaption>
             </figure>
           ))}
