@@ -9,6 +9,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { justJumped } from './jumpTo';
 
 const MOTION_KEYS = new Set([
   'initial',
@@ -264,7 +265,7 @@ const createMotionComponent = (Tag) => {
           const entry = entries[0];
           if (!entry?.isIntersecting) return;
           revealedRef.current = true;
-          animateElement(element, inViewVars, transition);
+          animateElement(element, inViewVars, justJumped() ? { duration: 0 } : transition);
           if (viewport?.once !== false) observer.disconnect();
         }, {
           threshold: viewport?.amount ?? 0.1,

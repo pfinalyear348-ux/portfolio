@@ -1,26 +1,10 @@
 import { memo } from 'react';
 import { Gsap } from '../utils/gsapAnimate';
 import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
-import { exponentialEaseOut } from '../utils/easing';
+import { jumpTo } from '../utils/jumpTo';
 import { profile } from '../data/portfolio';
 
 const Footer = memo(function Footer() {
-  const scrollToSection = (sectionId) => {
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-
-    if (window.lenisInstance && typeof window.lenisInstance.scrollTo === 'function') {
-      window.lenisInstance.scrollTo(target, {
-        offset: -24,
-        duration: 1.5,
-        easing: exponentialEaseOut
-      });
-      return;
-    }
-
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <footer id="contact-section" className="bg-[#0A0A0A] text-white pt-20 md:pt-24 lg:pt-32 pb-12 w-full relative overflow-hidden">
       {/* Subtle Matrix BG */}
@@ -76,7 +60,7 @@ const Footer = memo(function Footer() {
               ].map((item) => (
                 <button
                   key={item.label}
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => jumpTo(item.id)}
                   className="text-left font-mono text-xs md:text-sm font-bold uppercase text-white/60 hover:text-lime-400 transition-colors flex items-center gap-3 group py-1"
                 >
                   <span className="w-1.5 h-1.5 bg-white/20 group-hover:bg-lime-400 transition-colors" />

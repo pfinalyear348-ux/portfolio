@@ -3,7 +3,7 @@ import { Gsap, GsapPresence } from '../utils/gsapAnimate';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import Magnetic from './Magnetic';
 import Photo from './Photo';
-import { exponentialEaseOut } from '../utils/easing';
+import { jumpTo } from '../utils/jumpTo';
 import { profile } from '../data/portfolio';
 
 const NAV_ITEMS = [
@@ -49,10 +49,10 @@ const Navbar = memo(function Navbar() {
         setIsOnDarkSection((prev) => (prev === nextOnDark ? prev : nextOnDark));
 
         // Highlight the last section whose top has passed the upper part of the window.
-        const passed = NAV_ITEMS.filter(({ sectionId }) => (
+        const passed = [...NAV_ITEMS.map((item) => item.sectionId), 'contact-section'].filter((sectionId) => (
           document.getElementById(sectionId)?.getBoundingClientRect().top <= window.innerHeight * 0.35
         ));
-        setCurrentSection(passed.at(-1)?.sectionId ?? 'hero-section');
+        setCurrentSection(passed.at(-1) ?? 'hero-section');
 
         ticking = false;
       });
@@ -94,24 +94,10 @@ const Navbar = memo(function Navbar() {
     document.body.style.overflow = previousBodyOverflowRef.current;
   }, []);
 
-  const scrollTo = (sectionId) => {
+  const goTo = (sectionId) => {
     setIsMenuOpen(false);
-
-    setTimeout(() => {
-      const target = document.getElementById(sectionId);
-      if (!target) return;
-
-      if (window.lenisInstance && typeof window.lenisInstance.scrollTo === 'function') {
-        window.lenisInstance.scrollTo(target, {
-          offset: -24,
-          duration: 1.5,
-          easing: exponentialEaseOut
-        });
-        return;
-      }
-
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100); // Small delay to let close animation start and avoid layout calculation stutter
+    setCurrentSection(sectionId);
+    jumpTo(sectionId);
   };
 
   return (
@@ -119,16 +105,7 @@ const Navbar = memo(function Navbar() {
       {/* ── Logo ── */}
       <Magnetic>
         <div
-          onClick={() => {
-            if (window.lenisInstance && typeof window.lenisInstance.scrollTo === 'function') {
-              window.lenisInstance.scrollTo(0, {
-                duration: 1.5,
-                easing: exponentialEaseOut
-              });
-              return;
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onClick={() => goTo('hero-section')}
           className={`group pointer-events-auto flex items-center gap-3 pl-1.5 pr-5 md:pr-1.5 lg:pr-5 py-1.5 rounded-full backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
         >
 
@@ -186,7 +163,7 @@ const Navbar = memo(function Navbar() {
                 {NAV_ITEMS.map((item, i) => (
                   <Gsap.button
                     key={item.sectionId}
-                    onClick={() => scrollTo(item.sectionId)}
+                    onClick={() => goTo(item.sectionId)}
                     initial={{ opacity: 0, x: -14 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.28, delay: 0.05 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
@@ -207,7 +184,7 @@ const Navbar = memo(function Navbar() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.28 }}
-                onClick={() => scrollTo('contact-section')}
+                onClick={() => goTo('contact-section')}
                 className={`w-full max-w-md mx-auto mt-6 h-12 rounded-full text-xs font-bold uppercase tracking-[0.16em] flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(0,0,0,0.16)] ${isOnDarkSection ? 'bg-white text-black' : 'bg-black text-white'}`}
               >
                 Contact me
@@ -232,8 +209,8 @@ const Navbar = memo(function Navbar() {
                 aria-current={currentSection === item.sectionId ? 'true' : undefined}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                onClick={() => scrollTo(item.sectionId)}
-                className={`relative px-[7px] lg:px-2.5 xl:px-3.5 2xl:px-5 py-2.5 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold uppercase whitespace-nowrap tracking-normal lg:tracking-[0.04em] xl:tracking-[0.12em] transition-colors ${currentSection === item.sectionId ? 'bg-lime-400 text-black' : isOnDarkSection ? 'text-white/80 hover:text-white' : 'text-black/75 hover:text-black'}`}
+                onClick={() => goTo(item.sectionId)}
+                className={`relative px-[7px] lg:px-2.5 xl:px-3.5 2xl:px-5 py-2.5 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold uppercase whitespace-nowrap tracking-normal lg:tracking-[0.04em] xl:tracking-[0.12em] ${currentSection === item.sectionId ? 'bg-lime-400 text-black' : isOnDarkSection ? 'text-white/80 hover:text-white' : 'text-black/75 hover:text-black'}`}
               >
                 <span className="relative z-10">{item.label}</span>
                 {hoveredIndex === index && (
@@ -253,7 +230,7 @@ const Navbar = memo(function Navbar() {
       <div className="hidden md:flex pointer-events-auto">
         <Magnetic>
           <button
-            onClick={() => scrollTo('contact-section')}
+            onClick={() => goTo('contact-section')}
             className={`group relative overflow-hidden flex items-center gap-3 px-4 lg:px-5 py-2.5 rounded-full text-[11px] xl:text-xs font-bold uppercase whitespace-nowrap tracking-normal xl:tracking-[0.16em] hover:shadow-[0_0_30px_rgba(163,230,53,0.3)] transition-all duration-500 ${isOnDarkSection ? 'bg-white text-black' : 'bg-black text-white'}`}
           >
             {/* Core Label */}

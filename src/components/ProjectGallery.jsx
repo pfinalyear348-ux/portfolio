@@ -252,7 +252,7 @@ export default function ProjectGallery({ onOpenProject }) {
   // ── MOBILE LAYOUT ──
   if (!enablePinnedScroll) {
     return (
-      <section ref={sectionRef} className="relative bg-neutral-900 overflow-hidden py-16 pb-20">
+      <section ref={sectionRef} className="relative bg-neutral-900 overflow-hidden pt-24 pb-20">
         {/* Section Header */}
         <div className="px-6 mb-10">
           <div className="flex items-center gap-4 mb-10">
@@ -347,9 +347,9 @@ export default function ProjectGallery({ onOpenProject }) {
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex flex-col justify-center shrink-0 h-[70vh] w-[40vw]"
+            className="flex flex-col justify-center shrink-0 mt-14 h-[72vh] w-[40vw]"
           >
-            <h2 className="text-6xl lg:text-8xl font-black text-white uppercase leading-[0.92]">
+            <h2 className="text-6xl xl:text-7xl 2xl:text-8xl font-black text-white uppercase leading-[0.92]">
               Selected<br />
               <span className="text-lime-400">projects</span>
             </h2>

@@ -1,6 +1,7 @@
 import { memo, useRef, useState, useEffect } from 'react';
 import { Gsap, useGsapReducedMotion, useGsapScroll, useGsapTransform } from '../utils/gsapAnimate';
 import { Terminal, Code2, Database, Cpu, Mail, ArrowUpRight } from 'lucide-react';
+import { jumpTo } from '../utils/jumpTo';
 import { profile } from '../data/portfolio';
 
 // Shared Intl formatter — created once, reused on every tick
@@ -276,7 +277,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           className="flex flex-wrap items-center justify-center gap-4 mt-5"
         >
           <button
-            onClick={() => document.getElementById('project-section')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => jumpTo('project-section')}
             className="group flex items-center gap-2 bg-black text-white px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-lime-400 hover:text-black transition-all duration-300 cursor-pointer"
           >
             View projects <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
