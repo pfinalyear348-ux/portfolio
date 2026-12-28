@@ -11,12 +11,8 @@ const Magnetic = memo(function Magnetic({ children }) {
     const x = useGsapMotionValue(0);
     const y = useGsapMotionValue(0);
 
-    // On mobile/touch: render children without the motion wrapper for zero overhead
-    if (!HAS_FINE_POINTER) {
-        return children;
-    }
-
     const handleMouse = (e) => {
+        if (!HAS_FINE_POINTER) return; // touch screens: stay still
         const { clientX, clientY } = e;
         const { height, width, left, top } = ref.current.getBoundingClientRect();
         const middleX = clientX - (left + width / 2);

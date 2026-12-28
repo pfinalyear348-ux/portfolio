@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import Photo from './Photo';
 import { Gsap } from '../utils/gsapAnimate';
 import { MapPin } from 'lucide-react';
 import { profile, focusAreas } from '../data/portfolio';
@@ -53,8 +54,9 @@ const AboutSection = memo(function AboutSection() {
                 {/* Hover desaturation overlay */}
                 <div className="absolute inset-0 bg-black/[0.12] group-hover:bg-transparent transition-colors duration-700 z-10 mix-blend-multiply pointer-events-none" />
 
-                <img
+                <Photo
                   src={profile.photo}
+                  sizes="(min-width: 1024px) 440px, 100vw"
                   alt={`${profile.firstName} ${profile.lastName}`}
                   loading="lazy"
                   className="w-full h-full object-cover object-top"

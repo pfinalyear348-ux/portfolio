@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -214,11 +221,11 @@ html.lenis body {
 /* Hero grid background scroll animation */
 @keyframes hero-grid-scroll {
   0% {
-    background-position: 0px 0px;
+    transform: translate3d(0, 0, 0);
   }
 
   100% {
-    background-position: 40px 40px;
+    transform: translate3d(40px, 40px, 0);
   }
 }
 

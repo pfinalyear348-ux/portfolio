@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import Photo from './Photo';
 import { moments } from '../data/portfolio';
 
 export default function Moments() {
@@ -42,7 +43,8 @@ export default function Moments() {
               style={{ zIndex: i }} // later cards lie on top of earlier ones
               className={`[grid-area:1/1] rounded-2xl overflow-hidden bg-neutral-900 text-white grid lg:grid-cols-[1.2fr_1fr] lg:h-[clamp(420px,calc(100vh-230px),660px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i > current ? 'translate-x-[102%]' : i < current ? 'scale-95' : ''}`}
             >
-              <img src={photo.src} alt={photo.title} loading="lazy" className="w-full h-full aspect-[4/3] lg:aspect-auto lg:min-h-0 object-cover [object-position:var(--phone)] lg:[object-position:var(--computer)]" style={{ "--phone": photo.position, "--computer": photo.widePosition || photo.position }} />
+              {/* Only this photo and the next one download; the rest wait until they are needed. */}
+              <Photo src={i <= current + 1 ? photo.src : undefined} sizes="(min-width: 1024px) 52vw, 100vw" alt={photo.title} loading="lazy" className="w-full h-full aspect-[4/3] lg:aspect-auto lg:min-h-0 object-cover [object-position:var(--phone)] lg:[object-position:var(--computer)]" style={{ "--phone": photo.position, "--computer": photo.widePosition || photo.position }} />
               <figcaption className="p-7 md:p-10 lg:p-12 flex flex-col lg:justify-center min-h-[190px]">
                 <h3 className="text-2xl md:text-4xl 2xl:text-5xl font-bold leading-tight mb-3 md:mb-4 text-lime-400">{photo.title}</h3>
                 <p className="text-base md:text-lg 2xl:text-xl leading-relaxed text-white/85 lg:max-w-lg">{photo.text}</p>

@@ -197,6 +197,8 @@ const createMotionComponent = (Tag) => {
   const localRef = useRef(null);
   const motionValuesRef = useRef({});
   const baseTransformRef = useRef({});
+  const revealedRef = useRef(false);
+  const hiddenRef = useRef(false);
   const setRef = (node) => {
     localRef.current = node;
     if (typeof forwardedRef === 'function') forwardedRef(node);
@@ -242,6 +244,18 @@ const createMotionComponent = (Tag) => {
       const animateVars = resolveVariant(animate, variants, custom);
       const inViewVars = resolveVariant(whileInView, variants, custom);
 
+      // Once shown, always shown: never hide again what the visitor has seen or scrolled past.
+      // This also covers anything already on screen when the page starts.
+      if (inViewVars && !animateVars) {
+        if (revealedRef.current) return;
+        if (element.getBoundingClientRect().top < window.innerHeight) {
+          revealedRef.current = true;
+          if (hiddenRef.current) animateElement(element, inViewVars, transition);
+          return;
+        }
+        hiddenRef.current = true;
+      }
+
       if (initialVars) await setElement(element, initialVars);
       if (cancelled) return;
 
@@ -249,6 +263,7 @@ const createMotionComponent = (Tag) => {
         observer = new IntersectionObserver((entries) => {
           const entry = entries[0];
           if (!entry?.isIntersecting) return;
+          revealedRef.current = true;
           animateElement(element, inViewVars, transition);
           if (viewport?.once !== false) observer.disconnect();
         }, {

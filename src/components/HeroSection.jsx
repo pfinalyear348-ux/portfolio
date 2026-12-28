@@ -132,7 +132,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
 
         {/* 1. Base Moving Grid */}
         <div
-          className="absolute inset-0 opacity-[0.04]"
+          className="absolute -inset-10 opacity-[0.04]"
           style={{
             backgroundImage: 'linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)',
             backgroundSize: '40px 40px',

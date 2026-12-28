@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Gsap } from "../utils/gsapAnimate";
 import { ArrowUpRight } from "lucide-react";
+import Photo from "./Photo";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -53,12 +54,6 @@ export default function ProjectGallery({ onOpenProject }) {
       window.removeEventListener('resize', handleResize);
       clearTimeout(resizeTimer);
     };
-  }, []);
-
-  // Preload gambar pertama untuk smooth loading
-  useEffect(() => {
-    const firstImage = new Image();
-    firstImage.src = PROJECT_META[0]?.img;
   }, []);
 
   const projects = PROJECT_META;
@@ -311,11 +306,12 @@ export default function ProjectGallery({ onOpenProject }) {
             >
               {/* Image */}
               <div className="absolute inset-0 overflow-hidden">
-                  <img
+                  <Photo
+                    sizes="180vw"
                     draggable="false"
                     src={project.img}
                     alt={project.title}
-                    loading={index === 0 ? "eager" : "lazy"}
+                    loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover opacity-70 object-top"
                     style={{ objectPosition: project.imgPosition }}
@@ -395,11 +391,12 @@ export default function ProjectGallery({ onOpenProject }) {
             >
               {/* Picture. Drawings are shown whole; screenshots fill the space from the top. */}
               <div className="flex-1 min-h-0 overflow-hidden bg-[#111]">
-                <img
+                <Photo
+                  sizes="60vw"
                   draggable="false"
                   src={project.img.endsWith('.svg') ? project.heroImg || project.img : project.img}
                   alt={project.title}
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="lazy"
                   decoding="async"
                   className={`h-full w-full transition-transform duration-1000 group-hover:scale-105 ${project.img.endsWith('.svg') ? 'object-contain' : 'object-cover'}`}
                   style={{ objectPosition: project.img.endsWith('.svg') ? 'center' : project.imgPosition || 'top' }}

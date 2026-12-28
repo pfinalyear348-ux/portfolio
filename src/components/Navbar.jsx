@@ -2,6 +2,7 @@ import { useState, memo, useEffect, useRef } from 'react';
 import { Gsap, GsapPresence } from '../utils/gsapAnimate';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import Magnetic from './Magnetic';
+import Photo from './Photo';
 import { exponentialEaseOut } from '../utils/easing';
 import { profile } from '../data/portfolio';
 
@@ -124,7 +125,7 @@ const Navbar = memo(function Navbar() {
         >
 
           {profile.avatar && (
-            <img src={profile.avatar} alt="" className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover ring-2 ring-lime-400" />
+            <Photo src={profile.avatar} sizes="56px" alt="" className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover ring-2 ring-lime-400" />
           )}
           <span className={`text-sm font-black tracking-[0.16em] md:tracking-[0.2em] uppercase transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
             {profile.firstName}
@@ -215,7 +216,7 @@ const Navbar = memo(function Navbar() {
       </GsapPresence>
 
       {/* ── Desktop Menu (Floating Capsule with Gliding Pill) ── */}
-      <div className={`hidden xl:flex items-center pointer-events-auto absolute left-1/2 -translate-x-1/2 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled ? 'top-6 scale-100' : 'top-8 scale-105'}`}>
+      <div className={`hidden xl:flex items-center pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2`}>
         <div className={`flex items-center p-1.5 backdrop-blur-xl border shadow-[0_12px_40px_rgba(0,0,0,0.06)] rounded-full relative transition-colors duration-500 ${isOnDarkSection ? 'bg-black/25 border-white/25' : 'bg-white/70 border-black/5'}`}>
           {NAV_ITEMS.map((item, index) => (
             <Magnetic key={item.sectionId}>

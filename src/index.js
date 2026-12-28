@@ -24,15 +24,18 @@ window.addEventListener('error', (e) => {
   }
 });
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  React.createElement(
-    React.StrictMode,
-    null,
-    React.createElement(
-      BrowserRouter,
-      null,
-      React.createElement(App)
-    )
-  )
+const container = document.getElementById('root');
+const app = React.createElement(
+  React.StrictMode,
+  null,
+  React.createElement(BrowserRouter, null, React.createElement(App))
 );
+
+// The built home page arrives already filled in, so React only connects to it.
+// Every other page starts empty.
+if (window.location.pathname === '/' && container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  container.textContent = '';
+  ReactDOM.createRoot(container).render(app);
+}

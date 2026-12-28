@@ -4,7 +4,7 @@ Built with React, Vite and Tailwind CSS.
 
 ## Change something
 
-1. Edit the text in `src/data/portfolio.js`. Photos go in `public/photos`.
+1. Edit the text in `src/data/portfolio.js`. Photos go in `public/photos`; the build makes smaller, faster copies by itself.
 2. See it on your computer: `npm run dev`
 3. Check it: `npm test`, then `npm run build`
 4. Publish it: `git add .`, `git commit -m "What changed"`, `git push`

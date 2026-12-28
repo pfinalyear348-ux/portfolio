@@ -1,4 +1,5 @@
 import { Gsap } from "../../utils/gsapAnimate";
+import Photo from "../Photo";
 import { ArrowUpRight, Github, Globe } from "lucide-react";
 
 const TechBadge = ({ children }) => (
@@ -95,8 +96,9 @@ export default function ProjectCaseLayout({
               className="max-w-5xl mx-auto border border-black/5 p-2 bg-white rounded-lg shadow-sm"
             >
               <div className="w-full bg-neutral-100/50 rounded-[4px] overflow-hidden aspect-video relative flex items-center justify-center border border-black/5">
-                <img
+                <Photo
                   src={project.heroImg}
+                  sizes="(min-width: 1024px) 1024px, 100vw"
                   alt={project.title}
                   loading="lazy"
                   decoding="async"
