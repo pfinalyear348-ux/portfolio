@@ -32,7 +32,7 @@ export default function Moments() {
         {/* Every card sits in the same grid cell. Cards still to come wait on the right,
             then slide over the one before. */}
         <div
-          className="isolate grid overflow-hidden rounded-2xl touch-pan-y"
+          className="isolate grid grid-cols-1 overflow-hidden rounded-2xl touch-pan-y"
           onTouchStart={(e) => { touchStart.current = e.touches[0].clientX; }}
           onTouchEnd={onTouchEnd}
         >
@@ -41,7 +41,7 @@ export default function Moments() {
               key={photo.src}
               aria-hidden={i !== current}
               style={{ zIndex: i }} // later cards lie on top of earlier ones
-              className={`[grid-area:1/1] rounded-2xl overflow-hidden bg-neutral-900 text-white grid lg:grid-cols-[1.2fr_1fr] lg:h-[clamp(420px,calc(100vh-230px),660px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i > current ? 'translate-x-[102%]' : i < current ? 'scale-95' : ''}`}
+              className={`[grid-area:1/1] rounded-2xl overflow-hidden bg-neutral-900 text-white grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] lg:h-[clamp(420px,calc(100vh-230px),660px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i > current ? 'translate-x-[102%]' : i < current ? 'scale-95' : ''}`}
             >
               {/* Only this photo and the next one download; the rest wait until they are needed. */}
               <Photo src={i <= current + 1 ? photo.src : undefined} sizes="(min-width: 1024px) 52vw, 100vw" alt={photo.title} loading="lazy" className="w-full h-full aspect-[4/3] lg:aspect-auto lg:min-h-0 object-cover [object-position:var(--phone)] lg:[object-position:var(--computer)]" style={{ "--phone": photo.position, "--computer": photo.widePosition || photo.position }} />
