@@ -32,8 +32,7 @@ export const projects = [
     title: "Industry 4.0 Readiness Platform",
     category: "Final year project",
     year: "Team of three, 2026/27",
-    img: "/industry4-card.svg",
-    imgPosition: "left top",
+    img: "/industry4.svg",
     heroImg: "/industry4.svg",
     tagline:
       "A web platform that measures how ready a manufacturer is for Industry 4.0, finds its digital gaps and turns them into a prioritised improvement roadmap.",
@@ -55,8 +54,7 @@ export const projects = [
     title: "Kalipeh Digital Wallet",
     category: "Mobile and fintech",
     year: "Contributor, December 2026",
-    img: "/wallet-card.svg",
-    imgPosition: "left top",
+    img: "/wallet.svg",
     heroImg: "/wallet.svg",
     tagline:
       "A mobile wallet for sending money, requesting payments and using cash agents, with a back-office website for staff. I joined an existing codebase and contributed to both apps.",
@@ -101,7 +99,6 @@ export const projects = [
     category: "Data science",
     year: "Team of five, December 2026",
     img: "/dashboard.jpg",
-    imgPosition: "left top",
     heroImg: "/dashboard.jpg",
     tagline:
       "An interactive analytics dashboard that turns public sales data from a UK giftware wholesaler into clear business insight.",
@@ -123,7 +120,6 @@ export const projects = [
     category: "Data science and cybersecurity",
     year: "Research paper, one co-author, June 2026",
     img: "/nlp.svg",
-    imgPosition: "left top", // which part of the picture the card shows
     heroImg: "/nlp.svg",
     tagline:
       "Applied research that uses natural language processing and machine learning to detect phishing, pretexting, baiting and scareware in text messages.",
@@ -306,56 +302,45 @@ export const certifications = [
 ];
 
 // The sliding photo cards in the Moments section. The files are in public/photos.
-// "position" chooses which part of a photo stays visible: left/right, then top/bottom.
-// "widePosition" replaces it on computers. Leave it out if "position" suits both.
+// Each photo is shown whole, with its title and text underneath.
 export const moments = [
   {
     src: "/photos/handover.jpg",
-    position: "center 22%",
     title: "Leadership handover",
     text: "Handing over the leadership of the Gambian Students' Association to the incoming committee.",
   },
   {
     src: "/photos/school-certificate.jpg",
-    position: "52% center",
     title: "With the dean",
     text: "I served on the School of Computing and Informatics committee as the executive member for community outreach, 2025/26.",
   },
   {
     src: "/photos/stage.jpg",
-    position: "70% center",
     title: "Cybersecurity Talk",
     text: "Moderating CipherNest's Cybersecurity Talk, which encouraged new students to take the initiative in cybersecurity.",
   },
   {
     src: "/photos/ceremony.jpg",
-    position: "center 82%",
-    widePosition: "center 61%",
     title: "Certificates",
     text: "Certificates presented at the association's leadership handover.",
   },
   {
     src: "/photos/members.jpg",
-    position: "center 55%",
     title: "The association",
     text: "Members of the Gambian Students' Association at the handover.",
   },
   {
     src: "/photos/smk-gulau.jpg",
-    position: "center 95%",
-    widePosition: "center 82%",
     title: "SMK Gulau",
     text: "With the group at SMK Gulau.",
   },
   {
     src: "/photos/football.jpg",
-    position: "center 60%",
     title: "Football",
     text: "The team on the pitch at night.",
   },
   {
     src: "/photos/university.jpg",
-    position: "center 40%",
     title: "At the university",
     text: "With fellow students at Albukhary International University.",
   },

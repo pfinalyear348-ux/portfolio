@@ -300,44 +300,29 @@ export default function ProjectGallery({ onOpenProject }) {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === "Enter") onOpenProject?.(project); }}
-              className="project-card group relative w-[80vw] shrink-0 snap-center overflow-hidden rounded-lg border border-white/10 bg-neutral-950 cursor-pointer active:scale-[0.98] transition-transform"
+              className="project-card group flex flex-col w-[82vw] max-w-[520px] shrink-0 snap-center overflow-hidden rounded-lg border border-white/10 bg-neutral-900 cursor-pointer active:scale-[0.98] transition-transform"
               data-project-index={index}
-              style={{ WebkitTapHighlightColor: 'transparent', aspectRatio: '3/4' }}
+              style={{ WebkitTapHighlightColor: 'transparent' }}
             >
-              {/* Image */}
-              <div className="absolute inset-0 overflow-hidden">
-                  <Photo
-                    sizes="180vw"
-                    draggable="false"
-                    src={project.img}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover opacity-70 object-top"
-                    style={{ objectPosition: project.imgPosition }}
-                  />
-              </div>
+              {/* The whole picture on top */}
+              <Photo
+                src={project.img}
+                sizes="82vw"
+                draggable="false"
+                alt={project.title}
+                loading="lazy"
+                className="w-full aspect-[8/5] object-contain bg-[#111]"
+              />
 
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-
-              {/* Category + Title */}
-              <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shadow-[0_0_6px_rgba(163,230,53,0.8)]" />
-                  <span className="text-[12px] font-mono font-bold uppercase tracking-[0.16em] text-white/70">
-                    {project.category}
-                  </span>
-                </div>
-                <h3 className="text-2xl font-black uppercase text-white tracking-tight leading-[1.05]">
+              {/* The writing underneath */}
+              <div className="flex-1 flex flex-col border-t border-white/10 p-5">
+                <p className="text-sm text-lime-400 mb-2">{project.category}</p>
+                <h3 className="text-2xl font-black uppercase text-white tracking-tight leading-[1.1] mb-5">
                   {project.title}
                 </h3>
-
-                {/* CTA arrow */}
-                <div className="mt-3 flex items-center gap-2 text-lime-400">
-                  <span className="font-mono text-[12px] uppercase tracking-[0.14em] font-bold">View Project</span>
-                  <ArrowUpRight size={14} strokeWidth={2.5} />
-                </div>
+                <p className="mt-auto flex items-center gap-2 text-sm font-bold text-white">
+                  View project <ArrowUpRight size={16} strokeWidth={2.5} className="text-lime-400" />
+                </p>
               </div>
             </Gsap.div>
           ))}
@@ -389,21 +374,19 @@ export default function ProjectGallery({ onOpenProject }) {
               data-project-index={index}
               style={{ WebkitTapHighlightColor: 'transparent' }}
             >
-              {/* Picture. Drawings are shown whole; screenshots fill the space from the top. */}
+              {/* The whole picture on top */}
               <div className="flex-1 min-h-0 overflow-hidden bg-[#111]">
                 <Photo
-                  sizes="60vw"
+                  src={project.img}
+                  sizes="46vw"
                   draggable="false"
-                  src={project.img.endsWith('.svg') ? project.heroImg || project.img : project.img}
                   alt={project.title}
                   loading="lazy"
-                  decoding="async"
-                  className={`h-full w-full transition-transform duration-1000 group-hover:scale-105 ${project.img.endsWith('.svg') ? 'object-contain' : 'object-cover'}`}
-                  style={{ objectPosition: project.img.endsWith('.svg') ? 'center' : project.imgPosition || 'top' }}
+                  className="h-full w-full object-contain transition-transform duration-1000 group-hover:scale-[1.03]"
                 />
               </div>
 
-              {/* Category and title */}
+              {/* The writing underneath */}
               <div className="shrink-0 border-t border-white/10 px-8 py-6 flex justify-between items-center gap-6">
                 <div className="min-w-0">
                   <p className="text-sm text-lime-400 mb-1.5">{project.category}</p>

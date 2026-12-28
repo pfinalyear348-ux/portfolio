@@ -62,12 +62,6 @@ const AboutSection = memo(function AboutSection() {
                   className="w-full h-full object-cover object-top"
                 />
 
-                {/* Name plate at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 px-5 pt-10 pb-4 bg-gradient-to-t from-black/65 via-black/30 to-transparent z-20">
-                  <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-white/70 mb-0.5">Name</p>
-                  <p className="text-white font-bold text-[15px] tracking-wide leading-snug">{profile.firstName} {profile.lastName}</p>
-                </div>
-
                 {/* Corner brackets */}
                 <span className="absolute top-3.5 left-3.5 w-5 h-px bg-white/65 z-20" />
                 <span className="absolute top-3.5 left-3.5 w-px h-5 bg-white/65 z-20" />
@@ -76,8 +70,12 @@ const AboutSection = memo(function AboutSection() {
               </div>
             </div>}
 
-            {/* Status + Location */}
+            {/* Name, status and location */}
             <div className="mt-4 grid gap-2.5">
+              <div className="bg-white border border-black/[0.08] rounded-[3px] py-3.5 px-4">
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-black/65 mb-1.5">Name</p>
+                <p className="text-[13px] font-bold text-black">{profile.firstName} {profile.lastName}</p>
+              </div>
               <div className="bg-white border border-black/[0.08] rounded-[3px] py-3.5 px-4">
                 <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-black/65 mb-1.5">Available for</p>
                 <div className="flex items-center gap-2">

@@ -7,6 +7,7 @@ import { exponentialEaseOut } from '../utils/easing';
 import { profile } from '../data/portfolio';
 
 const NAV_ITEMS = [
+  { label: 'Home', sectionId: 'hero-section' },
   { label: 'About', sectionId: 'about-section' },
   { label: 'Projects', sectionId: 'project-section' },
   { label: 'Experience', sectionId: 'highlights-section' },
@@ -22,6 +23,7 @@ const Navbar = memo(function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isOnDarkSection, setIsOnDarkSection] = useState(false);
+  const [currentSection, setCurrentSection] = useState('hero-section');
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const previousBodyOverflowRef = useRef('');
   const menuStoppedLenisRef = useRef(false);
@@ -45,6 +47,12 @@ const Navbar = memo(function Navbar() {
           return rect.top <= probeY && rect.bottom >= probeY;
         });
         setIsOnDarkSection((prev) => (prev === nextOnDark ? prev : nextOnDark));
+
+        // Highlight the last section whose top has passed the upper part of the window.
+        const passed = NAV_ITEMS.filter(({ sectionId }) => (
+          document.getElementById(sectionId)?.getBoundingClientRect().top <= window.innerHeight * 0.35
+        ));
+        setCurrentSection(passed.at(-1)?.sectionId ?? 'hero-section');
 
         ticking = false;
       });
@@ -107,7 +115,7 @@ const Navbar = memo(function Navbar() {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 w-full p-4 md:p-6 flex justify-between items-center z-50 pointer-events-none transition-all duration-500`}>
+    <nav className={`fixed top-0 left-0 w-full p-4 md:p-6 flex justify-between items-center gap-3 z-50 pointer-events-none transition-all duration-500`}>
       {/* ── Logo ── */}
       <Magnetic>
         <div
@@ -121,20 +129,20 @@ const Navbar = memo(function Navbar() {
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className={`group pointer-events-auto flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-full backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
+          className={`group pointer-events-auto flex items-center gap-3 pl-1.5 pr-5 md:pr-1.5 lg:pr-5 py-1.5 rounded-full backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
         >
 
           {profile.avatar && (
             <Photo src={profile.avatar} sizes="56px" alt="" className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover ring-2 ring-lime-400" />
           )}
-          <span className={`text-sm font-black tracking-[0.16em] md:tracking-[0.2em] uppercase transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
+          <span className={`md:hidden lg:inline text-sm font-black tracking-[0.16em] md:tracking-[0.2em] uppercase transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
             {profile.firstName}
           </span>
         </div>
       </Magnetic>
 
       {/* ── Mobile Menu Toggle ── */}
-      <div className="xl:hidden pointer-events-auto relative z-50">
+      <div className="md:hidden pointer-events-auto relative z-50">
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -152,7 +160,7 @@ const Navbar = memo(function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className={`fixed inset-0 z-40 pointer-events-auto xl:hidden backdrop-blur-md overflow-hidden ${isOnDarkSection ? 'bg-black/72' : 'bg-[#F5F4EF]/96'}`}
+            className={`fixed inset-0 z-40 pointer-events-auto md:hidden backdrop-blur-md overflow-hidden ${isOnDarkSection ? 'bg-black/95' : 'bg-[#F5F4EF]/95'}`}
           >
             <div className={`absolute inset-0 opacity-[0.1] pointer-events-none [background-size:28px_28px] ${isOnDarkSection ? '[background-image:linear-gradient(to_right,rgba(255,255,255,0.24)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.24)_1px,transparent_1px)]' : '[background-image:linear-gradient(to_right,rgba(0,0,0,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.16)_1px,transparent_1px)]'}`} />
             <div className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-lime-400/15 blur-3xl pointer-events-none" />
@@ -215,16 +223,17 @@ const Navbar = memo(function Navbar() {
         )}
       </GsapPresence>
 
-      {/* ── Desktop Menu (Floating Capsule with Gliding Pill) ── */}
-      <div className={`hidden xl:flex items-center pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2`}>
-        <div className={`flex items-center p-1.5 backdrop-blur-xl border shadow-[0_12px_40px_rgba(0,0,0,0.06)] rounded-full relative transition-colors duration-500 ${isOnDarkSection ? 'bg-black/25 border-white/25' : 'bg-white/70 border-black/5'}`}>
+      {/* ── Full menu: always visible on tablets and computers. Phones get the button above. ── */}
+      <div className={`hidden md:flex items-center pointer-events-auto`}>
+        <div className={`flex items-center p-1.5 backdrop-blur-xl border shadow-[0_12px_40px_rgba(0,0,0,0.06)] rounded-full relative transition-colors duration-500 ${isOnDarkSection ? 'bg-black/60 border-white/25' : 'bg-white/90 border-black/10'}`}>
           {NAV_ITEMS.map((item, index) => (
             <Magnetic key={item.sectionId}>
               <button
+                aria-current={currentSection === item.sectionId ? 'true' : undefined}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 onClick={() => scrollTo(item.sectionId)}
-                className={`relative px-4 2xl:px-5 py-2.5 rounded-full text-xs 2xl:text-sm font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] transition-colors ${isOnDarkSection ? 'text-white/60 hover:text-white' : 'text-black/60 hover:text-black'}`}
+                className={`relative px-[7px] lg:px-2.5 xl:px-3.5 2xl:px-5 py-2.5 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold uppercase whitespace-nowrap tracking-normal lg:tracking-[0.04em] xl:tracking-[0.12em] transition-colors ${currentSection === item.sectionId ? 'bg-lime-400 text-black' : isOnDarkSection ? 'text-white/80 hover:text-white' : 'text-black/75 hover:text-black'}`}
               >
                 <span className="relative z-10">{item.label}</span>
                 {hoveredIndex === index && (
@@ -241,17 +250,17 @@ const Navbar = memo(function Navbar() {
       </div>
 
       {/* ── Desktop Right (Premium CTA) ── */}
-      <div className="hidden xl:flex pointer-events-auto">
+      <div className="hidden md:flex pointer-events-auto">
         <Magnetic>
           <button
             onClick={() => scrollTo('contact-section')}
-            className={`group relative overflow-hidden flex items-center gap-3 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] hover:shadow-[0_0_30px_rgba(163,230,53,0.3)] transition-all duration-500 ${isOnDarkSection ? 'bg-white text-black' : 'bg-black text-white'}`}
+            className={`group relative overflow-hidden flex items-center gap-3 px-4 lg:px-5 py-2.5 rounded-full text-[11px] xl:text-xs font-bold uppercase whitespace-nowrap tracking-normal xl:tracking-[0.16em] hover:shadow-[0_0_30px_rgba(163,230,53,0.3)] transition-all duration-500 ${isOnDarkSection ? 'bg-white text-black' : 'bg-black text-white'}`}
           >
             {/* Core Label */}
-            <span className="relative z-10 pl-2">Contact me</span>
+            <span className="relative z-10 lg:pl-1">Contact<span className="hidden lg:inline"> me</span></span>
 
             {/* Glowing Icon Container */}
-            <div className="relative z-10 w-7 h-7 bg-lime-400 rounded-full flex items-center justify-center text-black group-hover:scale-110 transition-transform duration-300">
+            <div className="relative z-10 w-7 h-7 bg-lime-400 rounded-full hidden lg:flex items-center justify-center text-black group-hover:scale-110 transition-transform duration-300">
               <ArrowUpRight size={14} strokeWidth={2.5} className="group-hover:rotate-45 transition-transform duration-300" />
             </div>
           </button>
