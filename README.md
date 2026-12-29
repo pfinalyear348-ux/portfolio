@@ -12,4 +12,6 @@ Built with React, Vite and Tailwind CSS.
 Every push is checked by GitHub Actions (`.github/workflows/ci.yml`). Vercel separately builds and publishes the `main` branch.
 A push to any other branch gets its own preview address, so you can try a change first.
 
+Visitor numbers are in Vercel: open the project, then **Analytics**.
+
 Based on [MotionFolio](https://github.com/zickrian/motionfolio) by Firdaus Zickrian, used under the MIT License (see `LICENSE`).

@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import Home from "./pages/Home";
 import ProjectDetailModal from "./components/projects/ProjectDetailModal";
 import ProjectDetailRouter from "./components/projects/ProjectDetailRouter";
@@ -105,6 +106,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <Analytics /> {/* Counts visitors and page views in Vercel */}
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetailRouter />} />
