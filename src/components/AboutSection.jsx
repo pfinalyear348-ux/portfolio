@@ -114,7 +114,7 @@ const AboutSection = memo(function AboutSection() {
                 </span>
 
                 <span className="block text-[22px] sm:text-[26px] lg:text-[30px] xl:text-[34px] font-medium tracking-[-0.01em] text-black/65 mt-2">
-                  Software, security and data
+                  Security, software and IT support
                 </span>
               </h2>
             </Gsap.div>

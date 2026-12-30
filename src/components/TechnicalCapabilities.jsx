@@ -1,9 +1,9 @@
 import { memo, useRef, useState, useEffect } from 'react';
 import { Gsap, useGsapInView } from '../utils/gsapAnimate';
-import { MonitorSmartphone, Database, Cloud, ShieldCheck, Network, BarChart2, Terminal } from 'lucide-react';
+import { MonitorSmartphone, Database, Cloud, ShieldCheck, Network, BarChart2, Terminal, Wrench } from 'lucide-react';
 import { capabilities } from '../data/portfolio';
 
-const ICONS = { web: MonitorSmartphone, database: Database, cloud: Cloud, shield: ShieldCheck, network: Network, chart: BarChart2, terminal: Terminal };
+const ICONS = { web: MonitorSmartphone, database: Database, cloud: Cloud, shield: ShieldCheck, network: Network, chart: BarChart2, terminal: Terminal, support: Wrench };
 const CAPABILITIES = capabilities.map((item) => ({ ...item, icon: ICONS[item.icon] }));
 
 const TechnicalCapabilities = memo(function TechnicalCapabilities() {
@@ -101,11 +101,11 @@ const TechnicalCapabilities = memo(function TechnicalCapabilities() {
             );
           })}
 
-          {/* Ghost Cell for layout balance on 4-col XL screens */}
+          {/* Fills the ninth cell where the grid has three columns */}
           {(() => {
             const isGhostActive = activeIndex === CAPABILITIES.length;
             return (
-              <div className={`flex border-r-2 border-b-2 border-black p-5 md:p-8 lg:p-8 min-h-[180px] md:min-h-[240px] lg:min-h-[220px] bg-transparent flex-col justify-center items-center text-center group/ghost hover:bg-[#0A0A0A] transition-colors duration-500 cursor-crosshair ${isGhostActive ? '!bg-[#0A0A0A]' : ''}`}>
+              <div className={`hidden lg:flex xl:hidden border-r-2 border-b-2 border-black p-5 md:p-8 lg:p-8 min-h-[180px] md:min-h-[240px] lg:min-h-[220px] bg-transparent flex-col justify-center items-center text-center group/ghost hover:bg-[#0A0A0A] transition-colors duration-500 cursor-crosshair ${isGhostActive ? '!bg-[#0A0A0A]' : ''}`}>
                 <div className={`w-10 h-10 md:w-16 md:h-16 rounded-full border-2 border-black group-hover/ghost:border-lime-400 flex items-center justify-center mb-4 md:mb-6 animate-[spin_10s_linear_infinite] group-hover/ghost:animate-[spin_3s_linear_infinite] transition-all duration-500 ${isGhostActive ? '!border-lime-400 !animate-[spin_3s_linear_infinite]' : ''}`}>
                   <div className={`w-1.5 h-1.5 md:w-2 md:h-2 bg-black group-hover/ghost:bg-lime-400 rounded-full transition-colors duration-500 ${isGhostActive ? '!bg-lime-400' : ''}`} />
                 </div>

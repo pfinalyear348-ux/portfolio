@@ -6,11 +6,12 @@ export const profile = {
   lastName: "Balajo",
   headline: ["Building", "useful", "software"], // the middle word is highlighted
   intro:
-    "Computer science student building software, securing systems and turning data into decisions.",
+    "Computer science student who builds software, secures systems and repairs the hardware they run on.",
   about: [
     "I'm a computer science student at Albukhary International University in Malaysia, originally from The Gambia. I design and build software for practical problems, from a campus marketplace where students order ahead to my final year project, a platform that assesses how ready manufacturers are for Industry 4.0.",
-    "My security training includes the Google Cybersecurity and Google IT Support Professional Certificates and New York University's Introduction to Cyber Security Specialization. I apply it in network design, in cryptography and in research on detecting social engineering attacks.",
-    "I also lead. In 2025/26 I was President of the Gambian Students' Association and the executive member for community outreach on the School of Computing and Informatics committee. I'm looking for an internship from March 2027, in Malaysia or remote.",
+    "Cybersecurity is my main direction. Through the Google Cybersecurity Professional Certificate and New York University's Introduction to Cyber Security Specialization I have practised risk assessment, network hardening, incident response and cryptography, and I have researched how to detect social engineering attacks.",
+    "I also bring about five years of repairing laptops and mobile devices, so I am used to finding a fault, fixing it and explaining it to the person who needs the device back.",
+    "I also lead. In 2025/26 I was President of the Gambian Students' Association and the executive member for community outreach on the School of Computing and Informatics committee. I'm looking for an internship in cybersecurity, IT support, infrastructure or software from March 2027, in Malaysia or remote.",
   ],
   location: "Alor Setar, Malaysia",
   timeZone: "Asia/Kuala_Lumpur",
@@ -23,7 +24,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sankumba-balajo-13b16a185/",
 };
 
-export const focusAreas = ["Software engineering", "Cybersecurity", "Data science and AI"];
+export const focusAreas = ["Cybersecurity", "Software engineering", "IT support and infrastructure", "Data science and AI"];
 
 // Each project gets a card, and a page that opens when the card is clicked.
 export const projects = [
@@ -87,6 +88,7 @@ export const projects = [
     features: [
       "A single catalogue covers products and services from vendors across the campus.",
       "Booking is built in for services such as grooming, alongside product orders.",
+      "Sign-in uses JSON Web Tokens (JWT), and role-based access control limits what each user can do.",
       "I was responsible for the vendors and stores module of the database design.",
     ],
     results: ["75 automated tests passing across the core APIs, as recorded in the project report."],
@@ -187,6 +189,16 @@ export const moreProjects = [
     text: "A platform that gives mobile phone sellers their own online shop.",
   },
   {
+    title: "AIU Air Quality Monitoring System",
+    category: "Internet of Things",
+    text: "A design for a connected system whose sensors collect indoor and outdoor air quality readings.",
+  },
+  {
+    title: "Cryptographic Security Assessment System",
+    category: "Cybersecurity",
+    text: "An academic project that applies symmetric and asymmetric cryptography to security assessment and secure communication.",
+  },
+  {
     title: "Segmented Campus Network",
     category: "Networking and security",
     text: "A local area network designed in Cisco Packet Tracer, with separate segments and policies that control the traffic between them.",
@@ -199,17 +211,35 @@ export const moreProjects = [
   {
     title: "Workflow Command Centre",
     category: "AI and automation",
-    text: "A hackathon build that automates a business workflow and sends an alert when a disruption occurs.",
+    text: "A hackathon build that automates a business workflow, sends an alert when a disruption occurs and leaves the decision to a person.",
   },
 ];
 
 // The Experience section.
 export const highlights = [
   {
+    title: "Laptop and Mobile Device Repair",
+    place: "IT support and hardware troubleshooting",
+    date: "About five years",
+    text: "Diagnosed and repaired hundreds of laptops and mobile devices, covering hardware faults, software problems and maintenance, with direct support for customers.",
+  },
+  {
+    title: "Teaching Assistant",
+    place: "Albukhary International University",
+    date: "August to September 2026",
+    text: "Assisted two lecturers in Cryptographic Essentials and Cyber Ethics, supporting students in practical sessions and keeping class records. Between 75% and 80% of the students earned A grades.",
+  },
+  {
+    title: "Moderator, Cybersecurity Talk",
+    place: "CipherNest, student-led cybersecurity club",
+    date: "Albukhary International University",
+    text: "Moderated an on-stage discussion with a professor that introduced new students to cybersecurity. Also takes part in the club's workshops, including practice with Kali Linux.",
+  },
+  {
     title: "President, Gambian Students' Association",
     place: "Albukhary International University",
     date: "2025/26 session",
-    text: "Led the executive committee representing Gambian students at the university. Received a certificate of recognition and a Leadership Excellence Award.",
+    text: "Led the executive committee, planned events, worked with the university and prepared the handover. Received a certificate of recognition and a Leadership Excellence Award.",
   },
   {
     title: "Executive Member, Community Outreach",
@@ -218,28 +248,10 @@ export const highlights = [
     text: "Held the community outreach portfolio on the school's committee.",
   },
   {
-    title: "Teaching Assistant",
-    place: "Albukhary International University",
-    date: "August to September 2026",
-    text: "Assisted two lecturers in Cryptography and Cyber Ethics over a two-month semester. Between 75% and 80% of the students earned A grades.",
-  },
-  {
-    title: "Moderator, Cybersecurity Talk",
-    place: "CipherNest, student-led cybersecurity club",
-    date: "Albukhary International University",
-    text: "Moderated an on-stage discussion with a professor, introducing new students to cybersecurity and encouraging them to take the initiative in the field.",
-  },
-  {
-    title: "Autopilot Asia Hackathon",
-    place: "Supervity",
-    date: "2026",
-    text: "Built a command centre that automates a workflow and raises an alert when it is disrupted.",
-  },
-  {
-    title: "University Coding Competition",
-    place: "Albukhary International University",
-    date: "Fifth of 15",
-    text: "Placed fifth in the university's coding competition.",
+    title: "Hackathon and Coding Competition",
+    place: "Autopilot Asia by Supervity, and the university",
+    date: "Competitions",
+    text: "Built a command centre for the 2026 Autopilot Asia Hackathon that automates a workflow and raises an alert when it is disrupted. Placed fifth of 15 in the university's coding competition.",
   },
 ];
 
@@ -248,13 +260,13 @@ export const certifications = [
   {
     title: "Google Cybersecurity Professional Certificate",
     issuer: "Google, through Coursera, October 2025",
-    text: "Nine courses with practical assessments in Python, Linux, SQL, security information and event management (SIEM) and intrusion detection, including how to identify and mitigate common risks, threats and vulnerabilities.",
+    text: "Nine courses using Python, Linux, SQL and security information and event management (SIEM) tools. Practical work included a security audit, network attack analysis, Linux permissions and an incident handler's journal based on NIST guidance.",
     link: "",
   },
   {
     title: "Introduction to Cyber Security Specialization",
     issuer: "New York University, through Coursera, July 2025",
-    text: "Four courses covering cyber attacks, countermeasures, real-time threat detection and mitigation, and enterprise and infrastructure security.",
+    text: "Four courses covering cyber attacks and countermeasures, firewalls and packet filtering, public and private keys, real-time threat detection and mitigation, and enterprise and infrastructure security.",
     link: "",
   },
   {
@@ -347,11 +359,12 @@ export const moments = [
 ];
 
 export const capabilities = [
+  { title: "Cybersecurity", desc: "Risk assessment, vulnerability analysis, incident response and cryptography.", icon: "shield" },
+  { title: "Networking", desc: "Segmented networks, firewalls, packet filtering and network hardening.", icon: "network" },
+  { title: "IT support", desc: "Hardware diagnosis, laptop and mobile repair, and help for users.", icon: "support" },
   { title: "Web and mobile", desc: "React and React Native apps backed by Python and Node.js APIs.", icon: "web" },
   { title: "Database design", desc: "Relational data modelling with PostgreSQL, MySQL and SQLite.", icon: "database" },
   { title: "Cloud and CI", desc: "Docker, automated checks and deployment to cloud hosts.", icon: "cloud" },
-  { title: "Cybersecurity", desc: "Vulnerability scanning, malware checks and applied cryptography.", icon: "shield" },
-  { title: "Networking", desc: "Segmented networks and traffic policies in Cisco Packet Tracer.", icon: "network" },
   { title: "Data science", desc: "Data cleaning, dashboards and machine learning for text.", icon: "chart" },
   { title: "Automation", desc: "Scripts and workflows that remove repetitive work.", icon: "terminal" },
 ];

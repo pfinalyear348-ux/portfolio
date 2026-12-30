@@ -6,8 +6,9 @@ import {
     SiPython, SiStreamlit, SiPlotly, SiScikitlearn, SiReact, SiVite, SiJavascript, SiTypescript,
     SiFastapi, SiNodedotjs, SiMysql, SiSqlite, SiSupabase, SiDocker, SiGit, SiGithub,
     SiFirebase, SiRender, SiTryhackme, SiVirustotal,
+    SiLinux, SiKalilinux, SiJira, SiPostgresql,
 } from "react-icons/si";
-import { Radar, KeyRound, ChartNetwork } from "lucide-react";
+import { Radar, KeyRound, ChartNetwork, AppWindow } from "lucide-react";
 
 const stackCategories = [
     {
@@ -29,6 +30,7 @@ const stackCategories = [
             { name: "Streamlit", icon: SiStreamlit },
             { name: "Plotly", icon: SiPlotly },
             { name: "D3", icon: ChartNetwork },
+            { name: "PostgreSQL", icon: SiPostgresql },
             { name: "MySQL", icon: SiMysql },
             { name: "SQLite", icon: SiSqlite },
         ],
@@ -36,6 +38,7 @@ const stackCategories = [
     {
         title: "Security",
         skills: [
+            { name: "Kali Linux", icon: SiKalilinux },
             { name: "Nmap", icon: Radar },
             { name: "TryHackMe", icon: SiTryhackme },
             { name: "VirusTotal", icon: SiVirustotal },
@@ -43,14 +46,17 @@ const stackCategories = [
         ],
     },
     {
-        title: "Cloud",
+        title: "Systems",
         skills: [
+            { name: "Linux", icon: SiLinux },
+            { name: "Windows", icon: AppWindow },
             { name: "Docker", icon: SiDocker },
             { name: "Supabase", icon: SiSupabase },
             { name: "Firebase", icon: SiFirebase },
             { name: "Render", icon: SiRender },
             { name: "Git", icon: SiGit },
             { name: "GitHub", icon: SiGithub },
+            { name: "Jira", icon: SiJira },
         ],
     },
 ];
