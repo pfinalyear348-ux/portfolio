@@ -106,7 +106,7 @@ const Navbar = memo(function Navbar() {
       <Magnetic>
         <div
           onClick={() => goTo('hero-section')}
-          className={`group pointer-events-auto flex items-center gap-3 pl-1.5 pr-5 md:pr-1.5 lg:pr-5 py-1.5 rounded-full backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
+          className={`group pointer-events-auto flex items-center gap-3 pl-1.5 pr-5 md:pr-1.5 lg:pr-5 py-1.5 rounded-full lg:backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-neutral-900/90 lg:bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/95 lg:bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
         >
 
           {profile.avatar && (
@@ -123,7 +123,7 @@ const Navbar = memo(function Navbar() {
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-          className={`w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-md border transition-all duration-300 ${isMenuOpen ? 'bg-white/85 border-black/10 text-black shadow-[0_8px_24px_rgba(0,0,0,0.08)]' : isOnDarkSection ? 'bg-black/25 border-white/25 text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/85 border-black/10 text-black shadow-[0_8px_24px_rgba(0,0,0,0.08)]' : 'bg-[#FAF9F6]/70 border-black/10 text-black'}`}
+          className={`w-11 h-11 flex items-center justify-center rounded-full border transition-all duration-300 ${isMenuOpen ? 'bg-white/95 border-black/10 text-black shadow-[0_8px_24px_rgba(0,0,0,0.08)]' : isOnDarkSection ? 'bg-neutral-900/90 border-white/25 text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/95 border-black/10 text-black shadow-[0_8px_24px_rgba(0,0,0,0.08)]' : 'bg-[#FAF9F6]/70 border-black/10 text-black'}`}
         >
           {isMenuOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
         </button>
@@ -137,11 +137,9 @@ const Navbar = memo(function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className={`fixed inset-0 z-40 pointer-events-auto md:hidden backdrop-blur-md overflow-hidden ${isOnDarkSection ? 'bg-black/95' : 'bg-[#F5F4EF]/95'}`}
+            className={`fixed inset-0 z-40 pointer-events-auto md:hidden overflow-hidden ${isOnDarkSection ? 'bg-[#111]' : 'bg-[#F5F4EF]'}`}
           >
             <div className={`absolute inset-0 opacity-[0.1] pointer-events-none [background-size:28px_28px] ${isOnDarkSection ? '[background-image:linear-gradient(to_right,rgba(255,255,255,0.24)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.24)_1px,transparent_1px)]' : '[background-image:linear-gradient(to_right,rgba(0,0,0,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.16)_1px,transparent_1px)]'}`} />
-            <div className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-lime-400/15 blur-3xl pointer-events-none" />
-            <div className={`absolute -bottom-24 -left-10 w-64 h-64 rounded-full blur-3xl pointer-events-none ${isOnDarkSection ? 'bg-white/12' : 'bg-white/40'}`} />
             <div className={`absolute inset-0 pointer-events-none ${isOnDarkSection ? 'bg-[radial-gradient(circle_at_15%_5%,rgba(255,255,255,0.14),rgba(0,0,0,0)_48%)]' : 'bg-[radial-gradient(circle_at_15%_5%,rgba(255,255,255,0.7),rgba(245,244,239,0)_48%)]'}`} />
 
             <Gsap.div
@@ -202,7 +200,7 @@ const Navbar = memo(function Navbar() {
 
       {/* ── Full menu: always visible on tablets and computers. Phones get the button above. ── */}
       <div className={`hidden md:flex items-center pointer-events-auto`}>
-        <div className={`flex items-center p-1.5 backdrop-blur-xl border shadow-[0_12px_40px_rgba(0,0,0,0.06)] rounded-full relative transition-colors duration-500 ${isOnDarkSection ? 'bg-black/60 border-white/25' : 'bg-white/90 border-black/10'}`}>
+        <div className={`flex items-center p-1.5 lg:backdrop-blur-xl border shadow-[0_12px_40px_rgba(0,0,0,0.06)] rounded-full relative transition-colors duration-500 ${isOnDarkSection ? 'bg-black/60 border-white/25' : 'bg-white/90 border-black/10'}`}>
           {NAV_ITEMS.map((item, index) => (
             <Magnetic key={item.sectionId}>
               <button

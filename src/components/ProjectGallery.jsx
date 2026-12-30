@@ -3,15 +3,8 @@ import { Gsap } from "../utils/gsapAnimate";
 import { ArrowUpRight } from "lucide-react";
 import Photo from "./Photo";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects as PROJECT_META } from "../data/portfolio";
 
-
-// Hanya register sekali untuk menghindari konflik
-if (typeof window !== 'undefined' && !ScrollTrigger.isRegistered) {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function ProjectGallery({ onOpenProject }) {
   const sectionRef = useRef(null);
@@ -21,7 +14,8 @@ export default function ProjectGallery({ onOpenProject }) {
 
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [maxScroll, setMaxScroll] = useState(0);
-  const [enablePinnedScroll, setEnablePinnedScroll] = useState(true);
+  const [enablePinnedScroll, setEnablePinnedScroll] = useState(false); // starts as the phone version
+  const [scrollLibrary, setScrollLibrary] = useState(null); // only computers download it
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -56,6 +50,17 @@ export default function ProjectGallery({ onOpenProject }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!enablePinnedScroll || window.innerWidth < 1024) return undefined;
+    let cancelled = false;
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      setScrollLibrary({ gsap, ScrollTrigger });
+    });
+    return () => { cancelled = true; };
+  }, [enablePinnedScroll]);
+
   const projects = PROJECT_META;
   const projectCount = projects.length;
 
@@ -86,7 +91,7 @@ export default function ProjectGallery({ onOpenProject }) {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(() => {
         calc();
-        ScrollTrigger.refresh();
+        scrollLibrary?.ScrollTrigger.refresh();
       }, 150);
     };
 
@@ -105,7 +110,7 @@ export default function ProjectGallery({ onOpenProject }) {
         clearTimeout(roTimeout);
         roTimeout = setTimeout(() => {
           calc();
-          ScrollTrigger.refresh();
+          scrollLibrary?.ScrollTrigger.refresh();
         }, 100);
       });
       ro.observe(trackRef.current);
@@ -121,7 +126,7 @@ export default function ProjectGallery({ onOpenProject }) {
       }
       if (ro) ro.disconnect();
     };
-  }, [enablePinnedScroll]);
+  }, [enablePinnedScroll, scrollLibrary]);
 
   useEffect(() => {
     if (enablePinnedScroll) return;
@@ -163,7 +168,8 @@ export default function ProjectGallery({ onOpenProject }) {
   }, [enablePinnedScroll]);
 
   useEffect(() => {
-    if (!enablePinnedScroll) return;
+    if (!enablePinnedScroll || !scrollLibrary) return;
+    const { gsap, ScrollTrigger } = scrollLibrary;
 
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -176,27 +182,6 @@ export default function ProjectGallery({ onOpenProject }) {
     if (maxScroll <= 0) {
       ScrollTrigger.refresh();
       return;
-    }
-
-    const lenis = window.lenisInstance;
-
-    let usingLenis = false;
-    if (lenis && typeof lenis.scrollTo === "function") {
-      usingLenis = true;
-
-      ScrollTrigger.scrollerProxy(document.documentElement, {
-        scrollTop(value) {
-          if (arguments.length) lenis.scrollTo(value, { immediate: true });
-          return lenis.scroll;
-        },
-        getBoundingClientRect() {
-          return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
-        },
-      });
-
-      ScrollTrigger.defaults({ scroller: document.documentElement });
-    } else {
-      ScrollTrigger.defaults({ scroller: window });
     }
 
     const ctx = gsap.context(() => {
@@ -237,12 +222,8 @@ export default function ProjectGallery({ onOpenProject }) {
 
     return () => {
       ctx.revert();
-      if (usingLenis) {
-        ScrollTrigger.scrollerProxy(document.documentElement, null);
-        ScrollTrigger.defaults({ scroller: window });
-      }
     };
-  }, [enablePinnedScroll, maxScroll, projectCount]);
+  }, [enablePinnedScroll, maxScroll, projectCount, scrollLibrary]);
 
   /* ═══════════════════════════════════════════
      Desktop: GSAP horizontal pinned scroll

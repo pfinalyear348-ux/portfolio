@@ -51,28 +51,19 @@ class MotionValue {
 
 const isMotionValue = (value) => value instanceof MotionValue;
 
-const resolveEase = (ease) => {
-  if (!ease) return 'power3.out';
-  if (Array.isArray(ease)) return 'power3.out';
-  if (ease === 'easeOut') return 'power3.out';
-  if (ease === 'easeIn') return 'power3.in';
-  if (ease === 'easeInOut') return 'power3.inOut';
-  return ease;
-};
+const EASE_OUT = 'cubic-bezier(0.215, 0.61, 0.355, 1)';
 
 const resolveTransition = (transition = {}) => {
   const nested = Object.values(transition).find((value) => (
     value && typeof value === 'object' && (
       value.duration !== undefined ||
-      value.delay !== undefined ||
-      value.ease !== undefined
+      value.delay !== undefined
     )
   )) || {};
 
   return {
     duration: transition.duration ?? nested.duration ?? 0.6,
     delay: transition.delay ?? nested.delay ?? 0,
-    ease: resolveEase(transition.ease ?? nested.ease),
   };
 };
 
@@ -81,18 +72,15 @@ const getTransitionMs = (transition = {}) => {
   return ((resolved.duration || 0) + (resolved.delay || 0)) * 1000;
 };
 
-const normalizeVars = (vars = {}) => {
-  if (!vars || typeof vars !== 'object') return {};
-  const next = { ...vars };
-  if (next.y !== undefined && typeof next.y === 'string' && next.y.endsWith('%')) {
-    next.yPercent = Number(next.y.slice(0, -1));
-    delete next.y;
-  }
-  if (next.x !== undefined && typeof next.x === 'string' && next.x.endsWith('%')) {
-    next.xPercent = Number(next.x.slice(0, -1));
-    delete next.x;
-  }
-  return next;
+const withUnit = (value = 0) => (typeof value === 'number' ? `${value}px` : value);
+
+// { opacity, x, y, scale } as CSS. Only opacity and movement: these are cheap for every device.
+const toCss = (vars) => {
+  const css = {};
+  if (vars.opacity !== undefined) css.opacity = String(vars.opacity);
+  if (vars.x !== undefined || vars.y !== undefined) css.translate = `${withUnit(vars.x)} ${withUnit(vars.y)}`;
+  if (vars.scale !== undefined) css.scale = String(vars.scale);
+  return css;
 };
 
 const resolveVariant = (state, variants, custom) => {
@@ -104,41 +92,25 @@ const resolveVariant = (state, variants, custom) => {
   return state;
 };
 
-const loadGsap = async () => {
-  const module = await import('gsap');
-  return module.default || module.gsap;
+const running = new WeakMap(); // the animation each element is playing now
+
+const setElement = (element, vars) => {
+  if (element && vars) Object.assign(element.style, toCss(vars));
 };
 
-const animateElement = async (element, vars, transition) => {
+const animateElement = (element, vars, transition) => {
   if (!element || !vars) return;
-  const gsap = await loadGsap();
-  gsap.to(element, {
-    ...normalizeVars(vars),
-    ...resolveTransition(transition),
-    overwrite: 'auto',
-  });
-};
+  const to = toCss(vars);
+  const now = getComputedStyle(element);
+  const from = Object.fromEntries(Object.keys(to).map((key) => [key, now[key]]));
+  running.get(element)?.cancel();
+  Object.assign(element.style, to); // the end state stays even where animations are not supported
 
-const setElement = async (element, vars) => {
-  if (!element || !vars) return;
-  const gsap = await loadGsap();
-  gsap.set(element, normalizeVars(vars));
-};
-
-const interpolate = (value, inputRange, outputRange) => {
-  const [inMin, inMax] = inputRange;
-  const [outMin, outMax] = outputRange;
-  const progress = inMax === inMin ? 1 : (value - inMin) / (inMax - inMin);
-  const clamped = Math.max(0, Math.min(1, progress));
-
-  if (typeof outMin === 'string' && typeof outMax === 'string') {
-    const min = parseFloat(outMin);
-    const max = parseFloat(outMax);
-    const unit = outMax.replace(String(max), '') || outMin.replace(String(min), '');
-    return `${min + (max - min) * clamped}${unit}`;
-  }
-
-  return outMin + (outMax - outMin) * clamped;
+  const { duration, delay } = resolveTransition(transition);
+  if (!duration || !element.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  running.set(element, element.animate([from, to], {
+    duration: duration * 1000, delay: delay * 1000, easing: EASE_OUT, fill: 'backwards',
+  }));
 };
 
 const buildTransform = (values) => {
@@ -231,10 +203,9 @@ const createMotionComponent = (Tag) => {
     const element = localRef.current;
     if (!element) return undefined;
 
-    let cancelled = false;
     let observer;
 
-    const run = async () => {
+    const run = () => {
       const exitVars = resolveVariant(props.exit, variants, custom);
       if (__motionExit) {
         if (exitVars) animateElement(element, exitVars, transition);
@@ -245,28 +216,24 @@ const createMotionComponent = (Tag) => {
       const animateVars = resolveVariant(animate, variants, custom);
       const inViewVars = resolveVariant(whileInView, variants, custom);
 
-      // Once shown, always shown: never hide again what the visitor has seen or scrolled past.
-      // This also covers anything already on screen when the page starts.
+      // Sections that appear when scrolled to.
       if (inViewVars && !animateVars) {
+        // Once shown, always shown: never hide again what the visitor has seen.
         if (revealedRef.current) return;
-        if (element.getBoundingClientRect().top < window.innerHeight) {
-          revealedRef.current = true;
-          if (hiddenRef.current) animateElement(element, inViewVars, transition);
-          return;
-        }
-        hiddenRef.current = true;
-      }
 
-      if (initialVars) await setElement(element, initialVars);
-      if (cancelled) return;
-
-      if (inViewVars) {
-        observer = new IntersectionObserver((entries) => {
-          const entry = entries[0];
-          if (!entry?.isIntersecting) return;
-          revealedRef.current = true;
-          animateElement(element, inViewVars, justJumped() ? { duration: 0 } : transition);
-          if (viewport?.once !== false) observer.disconnect();
+        observer = new IntersectionObserver(([entry]) => {
+          const passed = entry.isIntersecting || entry.boundingClientRect.bottom < 0;
+          if (!hiddenRef.current) {
+            // First look. On screen already: leave it as it is. Further down: hide it until it is reached.
+            hiddenRef.current = !passed;
+            if (!passed) setElement(element, initialVars);
+          } else if (passed) {
+            animateElement(element, inViewVars, justJumped() ? { duration: 0 } : transition);
+          }
+          if (passed) {
+            revealedRef.current = true;
+            observer.disconnect();
+          }
         }, {
           threshold: viewport?.amount ?? 0.1,
           rootMargin: viewport?.margin ?? '0px',
@@ -275,7 +242,10 @@ const createMotionComponent = (Tag) => {
         return;
       }
 
-      if (animateVars) {
+      if (initialVars) setElement(element, initialVars);
+
+      // initial={false} means "start in the final state": nothing to play.
+      if (animateVars && initial !== false) {
         animateElement(element, animateVars, transition);
       }
     };
@@ -283,13 +253,12 @@ const createMotionComponent = (Tag) => {
     run();
 
     return () => {
-      cancelled = true;
       if (observer) observer.disconnect();
     };
   }, [__motionExit, animate, custom, initial, props.exit, transition, variants, viewport, whileInView]);
 
   const handleMouseEnter = (event) => {
-    if (whileHover) animateElement(localRef.current, whileHover, { duration: 0.25, ease: 'power3.out' });
+    if (whileHover) animateElement(localRef.current, whileHover, { duration: 0.25 });
     onMouseEnter?.(event);
   };
 
@@ -298,7 +267,7 @@ const createMotionComponent = (Tag) => {
       const target = resolveVariant(animate, variants, custom)
         || resolveVariant(whileInView, variants, custom)
         || {};
-      animateElement(localRef.current, target, { duration: 0.25, ease: 'power3.out' });
+      animateElement(localRef.current, target, { duration: 0.25 });
     }
     onMouseLeave?.(event);
   };
@@ -426,46 +395,6 @@ export const useGsapReducedMotion = () => {
   }, []);
 
   return reduced;
-};
-
-export const useGsapScroll = ({ target } = {}) => {
-  const scrollYProgress = useGsapMotionValue(0);
-
-  useEffect(() => {
-    const update = () => {
-      const element = target?.current;
-      if (!element) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        scrollYProgress.set(max > 0 ? window.scrollY / max : 0);
-        return;
-      }
-
-      const rect = element.getBoundingClientRect();
-      const total = rect.height + window.innerHeight;
-      const passed = window.innerHeight - rect.top;
-      scrollYProgress.set(Math.max(0, Math.min(1, passed / total)));
-    };
-
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, [scrollYProgress, target]);
-
-  return { scrollYProgress };
-};
-
-export const useGsapTransform = (source, inputRange, outputRange) => {
-  const derived = useGsapMotionValue(interpolate(source.get(), inputRange, outputRange));
-
-  useEffect(() => source.onChange((value) => {
-    derived.set(interpolate(value, inputRange, outputRange));
-  }), [derived, inputRange, outputRange, source]);
-
-  return derived;
 };
 
 export const useGsapInView = (ref, options = {}) => {

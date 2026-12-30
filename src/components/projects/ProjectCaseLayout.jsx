@@ -19,7 +19,7 @@ export default function ProjectCaseLayout({
     <div className={`bg-[#FAF9F6] text-black font-sans selection:bg-lime-400 selection:text-black overflow-x-hidden ${mode === 'page' ? 'min-h-screen' : 'h-full flex flex-col'}`}>
 
       {/* ── Sticky header ─────────────────────── */}
-      <div className="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-black/5">
+      <div className="sticky top-0 z-40 bg-[#FAF9F6]/95 border-b border-black/5">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="font-mono text-[12px] uppercase font-bold tracking-[0.12em] md:tracking-[0.16em] text-black/65">

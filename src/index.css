@@ -155,67 +155,8 @@ html.lenis body {
    Performance: CSS Animations (GPU-composited)
    ============================================ */
 
-/* Hero background blob animations - CSS keeps infinite loops off the JS thread
-   with pure CSS for zero JS overhead per frame */
-@keyframes blob-drift-1 {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(100px, -50px, 0) scale(1.2);
-  }
-}
-
-@keyframes blob-drift-2 {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(-100px, 100px, 0) scale(1.5);
-  }
-}
-
-/* Hero orb animations — GPU-composited CSS for zero JS overhead */
-@keyframes hero-orb-1 {
-
-  0%,
-  100% {
-    transform: translate3d(-50%, -50%, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(-45%, -55%, 0) scale(1.1);
-  }
-}
-
-@keyframes hero-orb-2 {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(10%, 5%, 0) scale(1.2);
-  }
-}
-
-@keyframes hero-orb-3 {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(-10%, -5%, 0) scale(1.3);
-  }
+[data-offscreen] * {
+  animation-play-state: paused !important;
 }
 
 /* Hero grid background scroll animation */
@@ -267,8 +208,18 @@ html.lenis body {
    Performance: Content Visibility & Containment
    ============================================ */
 
-/* content-visibility removed: it breaks GSAP ScrollTrigger position
-   calculations, causing scroll jumps when entering/leaving pinned sections. */
+/* Phones and small tablets: do not lay out a section until it is nearly on screen.
+   Not on computers, where the pinned project gallery needs exact positions, and not in browsers
+   without overflow-anchor, where the page could jump while scrolling up. */
+@supports (content-visibility: auto) and (overflow-anchor: auto) {
+  @media (max-width: 1023px) {
+    #highlights-section, #certifications-section, #moments-section,
+    #tech-stack-section, #capabilities-section, #contact-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 1000px;
+    }
+  }
+}
 
 /* Reduce motion for users who prefer it - respects OS accessibility settings */
 @media (prefers-reduced-motion: reduce) {

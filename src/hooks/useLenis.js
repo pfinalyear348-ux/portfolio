@@ -15,7 +15,8 @@ const useLenis = (disabled) => {
         let cleanup = null;
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const shouldUseLenis = !prefersReducedMotion;
+        // Only for a mouse or trackpad: touch screens already scroll smoothly by themselves.
+        const shouldUseLenis = !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         if (!shouldUseLenis) {
             document.documentElement.classList.remove('lenis');

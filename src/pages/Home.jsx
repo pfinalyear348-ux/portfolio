@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
@@ -13,12 +13,15 @@ import TechStack from '../components/TechStack';
 import TechnicalCapabilities from '../components/TechnicalCapabilities';
 import Footer from '../components/Footer';
 import useLenis from '../hooks/useLenis';
+import usePauseOffscreen from '../hooks/usePauseOffscreen';
 
 // The home page: each line below is one section, in order.
 export default function Home() {
   const navigate = useNavigate();
   const location = useLocation();
+  const pageRef = useRef(null);
   useLenis(false); // smooth scrolling
+  usePauseOffscreen(pageRef);
 
   // Open a project on top of the home page.
   const openProject = useCallback((project) => {
@@ -26,7 +29,7 @@ export default function Home() {
   }, [navigate, location]);
 
   return (
-    <div className="bg-[#FAF9F6] text-black relative overflow-x-clip">
+    <div ref={pageRef} className="bg-[#FAF9F6] text-black relative overflow-x-clip">
       <Navbar />
       <HeroSection isRevealed={true} />
       <MarqueeBanner />

@@ -16,10 +16,8 @@ function ScrollToTop() {
 
   // useLayoutEffect untuk memastikan scroll terjadi SEBELUM render
   useLayoutEffect(() => {
-    let cancelled = false;
-
     // Prevent scroll reset on POP (back button) actions
-    if (navType === "POP") return undefined;
+    if (navType === "POP") return;
 
     // Cek apakah ada query param scrollTo
     const params = new URLSearchParams(search);
@@ -30,49 +28,9 @@ function ScrollToTop() {
       return;
     }
 
-    // Jika navigasi ke halaman project fallback (bukan modal), cleanup Lenis dan ScrollTrigger
+    // Jika navigasi ke halaman project fallback (bukan modal), mulai dari atas
     if (pathname !== '/') {
-      import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
-        if (cancelled) return;
-
-        // Disable CSS scroll-behavior smooth untuk mencegah animasi scroll
-        if (document.documentElement) {
-          document.documentElement.style.scrollBehavior = 'auto';
-        }
-        if (document.body) {
-          document.body.style.scrollBehavior = 'auto';
-        }
-
-        // Destroy Lenis instance TERLEBIH DAHULU untuk mencegah smooth scroll
-        if (window.lenisInstance) {
-          try {
-            window.lenisInstance.destroy();
-          } catch (e) {
-            // Ignore errors
-          }
-          window.lenisInstance = null;
-        }
-
-        // Kill semua ScrollTrigger instances
-        ScrollTrigger.getAll().forEach(st => {
-          try {
-            st.kill();
-          } catch (e) {
-            // Ignore errors
-          }
-        });
-
-        // Reset scrollerProxy ke default
-        ScrollTrigger.scrollerProxy(document.documentElement, null);
-        ScrollTrigger.defaults({ scroller: window });
-
-        // Clear ScrollTrigger cache
-        ScrollTrigger.clearScrollMemory();
-        ScrollTrigger.refresh(true);
-
-        // Force instant scroll to top for project pages
-        window.scrollTo(0, 0);
-      });
+      window.scrollTo(0, 0);
     } else {
       // Home page logic
       // Kembalikan smooth scroll behavior untuk home page
@@ -91,9 +49,6 @@ function ScrollToTop() {
       }
     }
 
-    return () => {
-      cancelled = true;
-    };
   }, [pathname, search, isProjectModal, navType]);
 
   return null;

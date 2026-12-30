@@ -1,5 +1,5 @@
 import { memo, useRef, useState, useEffect } from 'react';
-import { Gsap, useGsapReducedMotion, useGsapScroll, useGsapTransform } from '../utils/gsapAnimate';
+import { Gsap, useGsapReducedMotion } from '../utils/gsapAnimate';
 import { Terminal, Code2, Database, Cpu, Mail, ArrowUpRight } from 'lucide-react';
 import { jumpTo } from '../utils/jumpTo';
 import { profile } from '../data/portfolio';
@@ -57,7 +57,7 @@ const OrbitingDecoration = ({ icon: Icon, delay, className, isRevealed, enableAm
       y: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
       scale: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
     }}
-    className={`absolute flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-lime-500/20 bg-white/60 backdrop-blur-lg shadow-[0_10px_30px_rgba(132,204,22,0.12)] ${className}`}
+    className={`absolute flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-lime-500/20 bg-white/80 shadow-[0_10px_30px_rgba(132,204,22,0.12)] ${className}`}
     style={enableAmbientMotion && isRevealed ? {
       animation: `hero-float 5.8s ${delay + 0.35}s ease-in-out infinite`,
       willChange: 'transform',
@@ -72,28 +72,16 @@ const OrbitingDecoration = ({ icon: Icon, delay, className, isRevealed, enableAm
 const HeroSection = memo(function HeroSection({ isRevealed = true }) {
   const containerRef = useRef(null);
   const reduceMotion = useGsapReducedMotion();
-  const [enableParallax, setEnableParallax] = useState(false);
   const [enableAmbientMotion, setEnableAmbientMotion] = useState(false);
-
-  const { scrollYProgress } = useGsapScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
-
-  // Subtle scroll parallax
-  const bgY = useGsapTransform(scrollYProgress, [0, 1], ['0%', '20%']);
-  const contentY = useGsapTransform(scrollYProgress, [0, 1], ['0%', '30%']);
 
   useEffect(() => {
     if (typeof window === 'undefined' || reduceMotion) {
-      setEnableParallax(false);
       setEnableAmbientMotion(false);
       return;
     }
 
     const parallaxMedia = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
     const updateParallax = () => {
-      setEnableParallax(parallaxMedia.matches);
       setEnableAmbientMotion(parallaxMedia.matches);
     };
 
@@ -125,7 +113,6 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         initial={false}
         animate={isRevealed ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        style={enableParallax ? { y: bgY } : undefined}
         className="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center"
       >
 
@@ -160,27 +147,16 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] h-[90vw] max-w-[920px] max-h-[920px] rounded-full border border-lime-500/10" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[72vw] h-[72vw] max-w-[720px] max-h-[720px] rounded-full border border-lime-500/10" />
 
-        {/* 3. Dynamic Organic Glowing Orbs — CSS animations for zero JS overhead */}
+        {/* 3. Soft glows: still, because moving them costs slower devices too much */}
         <div
-          className="absolute top-1/2 left-1/2 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-lime-300 rounded-full blur-[90px] lg:blur-[130px] opacity-[0.1]"
-          style={enableAmbientMotion && isRevealed ? {
-            animation: 'hero-orb-1 10s ease-in-out infinite',
-            willChange: 'transform',
-          } : { transform: 'translate3d(-50%, -50%, 0)' }}
+          className="absolute top-1/2 left-1/2 w-[85vw] h-[85vw] max-w-[1050px] max-h-[1050px] bg-[radial-gradient(closest-side,rgba(190,242,100,0.13),transparent)]"
+          style={{ transform: 'translate3d(-50%, -50%, 0)' }}
         />
         <div
-          className="absolute top-1/4 right-[20%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] bg-lime-400 rounded-full blur-[90px] lg:blur-[120px] opacity-[0.06]"
-          style={enableAmbientMotion && isRevealed ? {
-            animation: 'hero-orb-2 12s 2s ease-in-out infinite',
-            willChange: 'transform',
-          } : undefined}
+          className="absolute top-1/4 right-[20%] w-[60vw] h-[60vw] max-w-[840px] max-h-[840px] bg-[radial-gradient(closest-side,rgba(163,230,53,0.08),transparent)]"
         />
         <div
-          className="absolute bottom-[10%] left-[20%] w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] bg-lime-200 rounded-full blur-[100px] lg:blur-[130px] opacity-[0.08]"
-          style={enableAmbientMotion && isRevealed ? {
-            animation: 'hero-orb-3 15s 1s ease-in-out infinite',
-            willChange: 'transform',
-          } : undefined}
+          className="absolute bottom-[10%] left-[20%] w-[65vw] h-[65vw] max-w-[900px] max-h-[900px] bg-[radial-gradient(closest-side,rgba(217,249,157,0.1),transparent)]"
         />
 
         {/* 4. Radial Vignette to blend gracefully with section edges */}
@@ -193,22 +169,13 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
       {/* ── MAIN CONTENT (PERFECTLY CENTERED) ── */}
       {/* Parallax wrapper (scroll-driven y only) */}
       <Gsap.div
-        style={enableParallax ? { y: contentY } : undefined}
         className="relative z-10 w-full max-w-[1200px] px-5 sm:px-6 md:px-12 flex flex-col items-center text-center mt-8 lg:mt-0 2xl:max-w-[1400px]"
       >
-        {/* Iris reveal + entrance wrapper */}
+        {/* Entrance wrapper */}
         <Gsap.div
           initial={false}
-          animate={isRevealed
-            ? { opacity: 1, y: 0, filter: 'blur(0px)', clipPath: 'circle(150% at 50% 100%)' }
-            : { opacity: 0, y: 14, filter: 'blur(3px)', clipPath: 'circle(0% at 50% 100%)' }
-          }
-          transition={{
-            clipPath: { duration: 1.25, ease: [0.2, 0.95, 0.3, 1] },
-            opacity: { duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] },
-            y: { duration: 1.0, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
-            filter: { duration: 0.8, delay: 0.1 },
-          }}
+          animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
           className="w-full flex flex-col items-center"
         >
 

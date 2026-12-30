@@ -13,8 +13,8 @@ const AboutSection = memo(function AboutSection() {
 
       {/* Ambient background glows */}
       <div className="absolute inset-0 pointer-events-none select-none">
-        <div className="absolute right-0 top-1/4 w-[520px] h-[520px] bg-lime-300/[0.07] rounded-full blur-[110px]" />
-        <div className="absolute -left-24 bottom-0 w-[380px] h-[380px] bg-black/[0.03] rounded-full blur-[100px]" />
+        <div className="absolute right-0 top-1/4 w-[720px] h-[720px] bg-[radial-gradient(closest-side,rgba(190,242,100,0.09),transparent)]" />
+        <div className="absolute -left-24 bottom-0 w-[560px] h-[560px] bg-[radial-gradient(closest-side,rgba(0,0,0,0.035),transparent)]" />
       </div>
 
       <div className="max-w-[1380px] 2xl:max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
@@ -52,7 +52,7 @@ const AboutSection = memo(function AboutSection() {
 
               <div className="relative aspect-[4/5] w-full rounded-[4px] overflow-hidden border border-black/[0.07] bg-black/[0.04] group">
                 {/* Hover desaturation overlay */}
-                <div className="absolute inset-0 bg-black/[0.12] group-hover:bg-transparent transition-colors duration-700 z-10 mix-blend-multiply pointer-events-none" />
+                <div className="absolute inset-0 bg-black/[0.12] group-hover:bg-transparent transition-colors duration-700 z-10 pointer-events-none" />
 
                 <Photo
                   src={profile.photo}
